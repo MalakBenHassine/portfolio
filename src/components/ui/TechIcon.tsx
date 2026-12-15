@@ -1,7 +1,5 @@
 import type { CSSProperties } from "react";
-import { analyseImpacte } from "@/data/caseStudy";
 import { experience } from "@/data/experience";
-import { impactPillars } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 import { cn } from "@/lib/cn";
@@ -50,8 +48,6 @@ const pageTechs = [
   ...skillGroups.flatMap((group) => group.core.map((skill) => skill.name)),
   ...projects.flatMap((project) => project.tech),
   ...experience.flatMap((item) => item.tech),
-  ...analyseImpacte.tech,
-  ...impactPillars.flatMap((pillar) => pillar.tech),
 ];
 
 /** Hidden SVG sprite: one <symbol> per logo used on the page. Render once per page. */

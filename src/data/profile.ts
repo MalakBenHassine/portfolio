@@ -1,4 +1,4 @@
-import type { EducationItem, FocusArea, IdentityFact, ImpactPillar, Profile, WorkflowStep } from "@/lib/types";
+import type { EducationItem, FocusArea, Profile } from "@/lib/types";
 
 export const profile: Profile = {
   name: "Malak Ben Hassine",
@@ -30,44 +30,6 @@ export const profile: Profile = {
   cvPath: "/cv/Malak-Ben-Hassine-CV.pdf",
 };
 
-/** "From code to production" — the delivery chain visualized in the About section. */
-export const deliveryFlow: WorkflowStep[] = [
-  { title: "Code", caption: "Java · Python · TypeScript" },
-  { title: "Backend", caption: "Spring Boot · REST APIs · JWT/RBAC" },
-  { title: "AI", caption: "Local LLMs · RAG · grounded generation" },
-  { title: "CI/CD", caption: "Jenkins · Docker · Nexus" },
-  { title: "Security", caption: "SonarQube · Trivy · OWASP ZAP" },
-  { title: "Monitoring", caption: "Prometheus · Grafana" },
-  { title: "Production", caption: "Smoke tests · automatic rollback" },
-];
-
-export const identityFacts: IdentityFact[] = [
-  {
-    icon: "code",
-    label: "Role",
-    // Rendered from `profile.title` (see IdentityStrip) so the formula is identical everywhere.
-    isTitle: true,
-  },
-  {
-    icon: "briefcase",
-    label: "Latest experience",
-    value: "Capgemini Engineering",
-    detail: "AnalyseImpacte · 3–5 days → < 10 min",
-  },
-  {
-    icon: "mapPin",
-    label: "Location",
-    value: "Tunisia",
-    detail: "Open to international roles",
-  },
-  {
-    icon: "graduation",
-    label: "Education",
-    value: "Software Engineering",
-    detail: "Tek-Up University · 2026",
-  },
-];
-
 export const focusAreas: FocusArea[] = [
   {
     icon: "code",
@@ -88,51 +50,6 @@ export const focusAreas: FocusArea[] = [
     icon: "shield",
     title: "Software Quality",
     items: ["Testing", "SonarQube", "Trivy", "OWASP ZAP"],
-  },
-];
-
-export const impactPillars: ImpactPillar[] = [
-  {
-    icon: "bolt",
-    title: "Automation",
-    metric: "3–5 days → < 10 min",
-    proof: "Turned a manual, multi-day documentation workflow into an automated run.",
-    tech: ["Java 21", "Spring Boot", "Angular"],
-  },
-  {
-    icon: "sparkles",
-    title: "AI Integration",
-    metric: "AST + local LLM",
-    proof: "Generation grounded by a deterministic parser, with anti-hallucination safeguards.",
-    tech: ["Ollama", "qwen2.5-coder"],
-  },
-  {
-    icon: "infinity",
-    title: "CI/CD",
-    metric: "9-stage Jenkins pipeline",
-    proof: "Quality gate, image registry and automatic rollback on every delivery.",
-    tech: ["Jenkins", "Nexus", "Docker"],
-  },
-  {
-    icon: "shield",
-    title: "Security",
-    metric: "OWASP ZAP + Trivy",
-    proof: "1,686 attack requests audited, container images scanned, JWT & RBAC.",
-    tech: ["OWASP ZAP", "Trivy", "JWT"],
-  },
-  {
-    icon: "beaker",
-    title: "Testing",
-    metric: "JMeter + SonarQube",
-    proof: "100% success with 50 concurrent users, static analysis on every build.",
-    tech: ["JMeter", "SonarQube"],
-  },
-  {
-    icon: "activity",
-    title: "Monitoring",
-    metric: "Prometheus + Grafana",
-    proof: "Live system and container metrics, plus post-deploy smoke tests.",
-    tech: ["Prometheus", "Grafana"],
   },
 ];
 

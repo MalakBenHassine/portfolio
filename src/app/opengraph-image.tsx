@@ -8,11 +8,11 @@ export const alt = `${profile.name} — ${profile.title}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const INK = "#05060a";
-const SNOW = "#f5f6fa";
-const MIST = "#9499ab";
-const AZURE = "#7c9dff";
-const OK = "#4ade80";
+const PAPER = "#f5f4f2";
+const INK = "#1a1917";
+const MUTED = "#7b766d";
+const ACCENT = "#8c4555";
+const LINE = "#e3e0da";
 
 /** Social preview card (LinkedIn, X, Slack…), rendered at build time. */
 export default function OpengraphImage() {
@@ -26,10 +26,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "70px 80px",
-          backgroundColor: INK,
-          backgroundImage:
-            "radial-gradient(circle at 80% 0%, rgba(91,130,255,0.30), transparent 45%), radial-gradient(circle at 100% 100%, rgba(160,143,255,0.16), transparent 40%)",
-          color: SNOW,
+          backgroundColor: PAPER,
+          color: INK,
           fontFamily: "sans-serif",
         }}
       >
@@ -43,14 +41,14 @@ export default function OpengraphImage() {
                 width: 60,
                 height: 60,
                 borderRadius: 16,
-                border: `2px solid ${AZURE}`,
+                border: `2px solid ${ACCENT}`,
                 fontSize: 24,
-                color: SNOW,
+                color: ACCENT,
               }}
             >
               MB
             </div>
-            <div style={{ display: "flex", fontSize: 24, color: MIST }}>Portfolio</div>
+            <div style={{ display: "flex", fontSize: 24, color: MUTED }}>Portfolio</div>
           </div>
           <div
             style={{
@@ -58,33 +56,33 @@ export default function OpengraphImage() {
               alignItems: "center",
               gap: 12,
               fontSize: 22,
-              color: MIST,
+              color: MUTED,
               padding: "10px 20px",
               borderRadius: 999,
-              border: "1px solid rgba(255,255,255,0.12)",
+              border: `1px solid ${LINE}`,
             }}
           >
-            <div style={{ width: 12, height: 12, borderRadius: 6, background: OK }} />
+            <div style={{ width: 12, height: 12, borderRadius: 6, background: ACCENT }} />
             {availability}
           </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 96, letterSpacing: -4, lineHeight: 1 }}>{profile.name}</div>
-          <div style={{ display: "flex", marginTop: 22, fontSize: 38, color: SNOW }}>
+          <div style={{ display: "flex", marginTop: 22, fontSize: 38, color: INK }}>
             {`${role} — ${focus}`}
           </div>
-          <div style={{ display: "flex", marginTop: 18, fontSize: 28, lineHeight: 1.4, color: MIST, maxWidth: 1000 }}>
+          <div style={{ display: "flex", marginTop: 18, fontSize: 28, lineHeight: 1.4, color: MUTED, maxWidth: 1000 }}>
             {profile.headline}
           </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 26 }}>
-          <span style={{ color: MIST }}>Capgemini Engineering · AnalyseImpacte</span>
-          <span style={{ color: "#555b6e" }}>|</span>
-          <span style={{ color: MIST, textDecoration: "line-through" }}>3–5 days</span>
-          <span style={{ color: AZURE }}>→</span>
-          <span style={{ color: SNOW }}>&lt; 10 min</span>
+          <span style={{ color: MUTED }}>Capgemini Engineering · AnalyseImpacte</span>
+          <span style={{ color: LINE }}>|</span>
+          <span style={{ color: MUTED, textDecoration: "line-through" }}>3–5 days</span>
+          <span style={{ color: ACCENT }}>→</span>
+          <span style={{ color: ACCENT }}>&lt; 10 min</span>
         </div>
       </div>
     ),

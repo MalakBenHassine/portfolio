@@ -1,19 +1,14 @@
-import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { About } from "@/components/sections/About";
-import { Achievements } from "@/components/sections/Achievements";
-import { AppliedAI } from "@/components/sections/AppliedAI";
 import { Contact } from "@/components/sections/Contact";
-import { EngineeringImpact } from "@/components/sections/EngineeringImpact";
+import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
-import { IdentityStrip } from "@/components/sections/IdentityStrip";
-import { InternshipCaseStudy } from "@/components/sections/InternshipCaseStudy";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { NewTabHint } from "@/components/ui/NewTabHint";
+import { RevealObserver } from "@/components/ui/RevealObserver";
 import { TechIconSprite } from "@/components/ui/TechIcon";
 import { experience } from "@/data/experience";
 import { education, profile } from "@/data/profile";
@@ -49,23 +44,18 @@ export default function HomePage() {
       />
       <TechIconSprite />
       <NewTabHint />
-      <ScrollProgress />
+      <RevealObserver />
       <Navbar />
       <main id="main">
         <Hero />
-        <IdentityStrip />
         <About />
-        <EngineeringImpact />
         <Experience />
-        <InternshipCaseStudy />
         <Projects />
         <Skills />
-        <AppliedAI />
-        <Achievements />
+        <Education />
         <Contact />
       </main>
       <Footer />
-      <BackToTop />
     </>
   );
 }

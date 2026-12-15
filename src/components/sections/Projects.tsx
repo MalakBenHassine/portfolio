@@ -1,46 +1,40 @@
+import type { CSSProperties } from "react";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { ProjectGrid } from "@/components/projects/ProjectGrid";
-import { Reveal } from "@/components/ui/Reveal";
-import { NEW_TAB_HINT_ID } from "@/components/ui/NewTabHint";
 import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ArrowRightIcon } from "@/components/ui/icons/ArrowRightIcon";
-import { GithubIcon } from "@/components/ui/icons/GithubIcon";
-import { profile } from "@/data/profile";
-import { projectCategories, projects } from "@/data/projects";
+import type { Tint } from "@/components/ui/Section";
+import { projects } from "@/data/projects";
+
+/** Each card takes its own pastel, so the grid reads as a set of distinct projects. */
+const cardTints: Tint[] = ["violet", "wine", "teal", "clay", "sage"];
 
 export function Projects() {
-  const items = projects.map((project) => ({
-    slug: project.slug,
-    categories: project.categories,
-    card: <ProjectCard project={project} />,
-  }));
-
   return (
-    <Section id="projects" labelledBy="projects-title" numeral="03">
-      <SectionHeading
-        id="projects-title"
-        index="03"
-        eyebrow="Projects"
-        title="Things I've built."
-        description="Personal and team projects outside my internships — full-stack platforms and applied AI. The source code is public on GitHub."
-      />
-
-      <ProjectGrid items={items} categories={projectCategories} />
-
-      <Reveal className="mt-12 flex justify-center">
-        <a
-          href={profile.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-describedby={NEW_TAB_HINT_ID}
-          className="group inline-flex items-center gap-2.5 rounded-full border border-white/8 px-5 py-2.5 text-sm text-mist-300 transition-colors hover:border-white/15 hover:text-snow"
-        >
-          <GithubIcon className="size-4" />
-          Explore all repositories on GitHub
-          <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-        </a>
-      </Reveal>
+    <Section
+      id="projects"
+      title="Projects"
+      tint="violet"
+      description="Personal and team projects with public source code. Every claim is checked against the linked repository."
+    >
+      <ul className="grid gap-5 md:grid-cols-2">
+        {projects.map((project, index) => {
+          const tint = cardTints[index % cardTints.length];
+          return (
+            <li
+              key={project.slug}
+              data-reveal
+              style={
+                {
+                  "--d": index % 2,
+                  "--tint": `var(--color-${tint})`,
+                } as CSSProperties
+              }
+              className="tinted"
+            >
+              <ProjectCard project={project} />
+            </li>
+          );
+        })}
+      </ul>
     </Section>
   );
 }

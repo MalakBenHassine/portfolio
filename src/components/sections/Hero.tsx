@@ -1,133 +1,149 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
-import { HeroBackground } from "@/components/hero/HeroBackground";
-import { HeroPointerProvider } from "@/components/hero/HeroPointer";
-import { HeroReveal } from "@/components/hero/HeroReveal";
-import { Portrait } from "@/components/hero/Portrait";
+import portrait from "../../../public/images/malak-profile.webp";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { JobTitle } from "@/components/ui/JobTitle";
-import { NEW_TAB_HINT_ID } from "@/components/ui/NewTabHint";
-import { ArrowRightIcon } from "@/components/ui/icons/ArrowRightIcon";
 import { DownloadIcon } from "@/components/ui/icons/DownloadIcon";
 import { GithubIcon } from "@/components/ui/icons/GithubIcon";
 import { LinkedinIcon } from "@/components/ui/icons/LinkedinIcon";
 import { MailIcon } from "@/components/ui/icons/MailIcon";
-import { profile } from "@/data/profile";
+import { NEW_TAB_HINT_ID } from "@/components/ui/NewTabHint";
+import { focusAreas, profile } from "@/data/profile";
 import { getTitleParts } from "@/lib/headline";
 
-const titleParts = getTitleParts();
-
-const handleFrom = (url: string) => new URL(url).pathname.replace(/^\/|\/$/g, "");
-
-const secondaryLinks = [
-  { label: "LinkedIn", hint: handleFrom(profile.linkedin), href: profile.linkedin, Icon: LinkedinIcon, external: true },
-  { label: "GitHub", hint: `@${handleFrom(profile.github)}`, href: profile.github, Icon: GithubIcon, external: true },
-  { label: "Email", hint: profile.email, href: `mailto:${profile.email}`, Icon: MailIcon, external: false },
+const socials = [
+  { label: "LinkedIn", href: profile.linkedin, Icon: LinkedinIcon },
+  { label: "GitHub", href: profile.github, Icon: GithubIcon },
 ];
 
-/*
- * Intro choreography (seconds, CSS only, ~1s): navbar + background 0 → availability 0.1 → accent rule 0.3 →
- * role 0.25 → description 0.35 → CTAs 0.5 → links 0.6 → portrait 0.7 → terminal 0.85 (its deploy run starts ~1.15).
- * The name is static; role and description (the mobile LCP) are instant below lg and never start transparent.
+/**
+ * The labels that fly in around the portrait, one per focus area.
+ * `place` positions the pill, `from` is the direction it travels in from, and
+ * `side` says which edge its connector line is drawn from.
  */
+const orbit = [
+  { place: "-top-3 -left-10", from: { x: "-4rem", y: "-2rem", r: "-10deg" }, side: "right" },
+  { place: "top-1/4 -right-16", from: { x: "4.5rem", y: "-1.5rem", r: "8deg" }, side: "left" },
+  { place: "bottom-1/4 -left-20", from: { x: "-4.5rem", y: "1.5rem", r: "8deg" }, side: "right" },
+  { place: "-bottom-2 -right-8", from: { x: "3.5rem", y: "2.5rem", r: "-8deg" }, side: "left" },
+] as const;
+
+const step = (index: number) => ({ "--d": index }) as CSSProperties;
+
 export function Hero() {
+  const { role, focus, availability } = getTitleParts();
+
   return (
-    <HeroPointerProvider>
-      <section
-        id="top"
-        aria-labelledby="hero-title"
-        className="relative isolate flex items-center overflow-hidden pt-28 pb-20 sm:pt-36 lg:min-h-[min(100svh,980px)] lg:pb-24"
-      >
-        <HeroBackground />
+    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden">
+      {/* Decorative colour washes, drifting slowly behind the content. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <span className="glow top-[-4rem] left-[-5rem] size-72 bg-wine" />
+        <span className="glow top-8 right-[-4rem] size-80 bg-teal [animation-delay:-5s]" />
+        <span className="glow bottom-[-8rem] left-1/3 size-72 bg-clay [animation-delay:-10s]" />
+      </div>
 
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
-          <div className="min-w-0">
-            <HeroReveal delay={0.1} y={10}>
-              <p className="inline-flex items-center gap-3 rounded-full border border-white/8 bg-white/[0.03] py-1.5 pr-4 pl-2">
-                <span aria-hidden="true" className="relative flex size-5 shrink-0 items-center justify-center rounded-full bg-ok-400/10">
-                  <span className="absolute size-2 animate-ping rounded-full bg-ok-400/50 [animation-iteration-count:3] motion-reduce:hidden" />
-                  <span className="relative size-2 rounded-full bg-ok-400" />
-                </span>
-                <span className="font-mono text-[10px] tracking-[0.18em] text-mist-200 uppercase sm:text-[11px]">
-                  {titleParts.availabilityShort}
-                  {titleParts.regions ? (
-                    <span className="hidden text-mist-500 sm:inline">{` (${titleParts.regions})`}</span>
-                  ) : null}
-                </span>
-              </p>
-            </HeroReveal>
-
-            {/* The name is static on purpose: it is the LCP and the first thing a recruiter must read. */}
-            <h1
-              id="hero-title"
-              tabIndex={-1}
-              className="mt-8 outline-none text-[2.55rem] leading-[0.95] font-semibold tracking-[-0.045em] uppercase sm:text-6xl lg:text-[4.1rem] xl:text-[4.6rem]"
+      <div className="mx-auto w-full max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="grid items-center gap-12 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
+          <div>
+            <p
+              data-enter
+              style={step(0)}
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-[13px] text-muted"
             >
-              <span className="block">{profile.firstName}</span>{" "}
-              <span className="text-gradient block pb-1">Ben Hassine</span>
+              <span aria-hidden="true" className="dot-pulse size-1.5 rounded-full bg-sage" />
+              {availability}
+            </p>
+
+            <h1 id="hero-title" data-enter style={step(1)} className="mt-5 text-4xl leading-[1.1] sm:text-5xl">
+              {profile.name}
             </h1>
-            <span
-              aria-hidden="true"
-              className="hero-rule mt-5 block h-px w-24 bg-linear-to-r from-azure-400 to-transparent"
-              style={{ "--delay": "0.3s" } as CSSProperties}
-            />
+            <p data-enter style={step(2)} className="mt-3 text-lg text-ink">
+              {role}
+              <span className="text-muted"> — {focus}</span>
+            </p>
 
-            {/* Role and description are the LCP on mobile: shown instantly there, gentle rise on large screens. */}
-            <HeroReveal delay={0.25} y={10} fade={false} largeScreensOnly>
-              <JobTitle
-                className="mt-7"
-                roleClassName="text-2xl font-medium tracking-tight text-snow sm:text-3xl"
-                focusClassName="mt-2 font-mono text-sm tracking-[0.08em] text-mist-300 uppercase sm:text-base"
-              />
-            </HeroReveal>
+            <p data-enter style={step(3)} className="mt-5 max-w-xl text-[15px] leading-relaxed">
+              {profile.headline}
+            </p>
 
-            <HeroReveal delay={0.35} y={10} fade={false} largeScreensOnly>
-              <p className="mt-7 max-w-[34rem] text-base leading-relaxed text-mist-400 sm:text-lg">{profile.headline}</p>
-            </HeroReveal>
+            <div data-enter style={step(4)} className="mt-8 flex flex-wrap items-center gap-3">
+              <ButtonLink href={profile.cvPath} download>
+                <DownloadIcon className="size-4" />
+                Download CV
+              </ButtonLink>
+              <ButtonLink href="#contact" variant="secondary">
+                <MailIcon className="size-4" />
+                Get in touch
+              </ButtonLink>
+            </div>
 
-            <HeroReveal delay={0.5} y={12}>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <ButtonLink href="#projects" className="uppercase tracking-[0.08em]">
-                  View My Work
-                  <ArrowRightIcon className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </ButtonLink>
-                <ButtonLink href={profile.cvPath} variant="secondary" download className="uppercase tracking-[0.08em]">
-                  <DownloadIcon className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                  Download CV
-                </ButtonLink>
-              </div>
-            </HeroReveal>
-
-            <HeroReveal delay={0.6} y={8}>
-              <ul className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3" aria-label="Contact links">
-                {secondaryLinks.map(({ label, hint, href, Icon, external }) => (
-                  <li key={label} className="relative">
-                    <a
-                      href={href}
-                      target={external ? "_blank" : undefined}
-                      rel={external ? "noopener noreferrer" : undefined}
-                      aria-describedby={external ? NEW_TAB_HINT_ID : undefined}
-                      className="group peer inline-flex min-h-11 items-center gap-2 text-sm text-mist-400 transition-colors duration-200 hover:text-snow"
-                    >
-                      <Icon className="size-4 transition-transform duration-200 group-hover:scale-[1.08] group-hover:text-azure-300" />
-                      <span className="link-underline">{label}</span>
-                    </a>
-                    {/* Hover hint drawn by CSS from data-decor, so it does not repeat in the page text. */}
-                    <span
-                      aria-hidden="true"
-                      data-decor={hint}
-                      className="pointer-events-none absolute bottom-full left-0 mb-1 hidden translate-y-1 rounded-md border border-white/10 bg-ink-800 px-2 py-1 font-mono text-[11px] whitespace-nowrap text-mist-200 opacity-0 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.8)] transition-[opacity,transform] duration-200 peer-hover:translate-y-0 peer-hover:opacity-100 peer-focus-visible:translate-y-0 peer-focus-visible:opacity-100 pointer-fine:block"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </HeroReveal>
+            <div data-enter style={step(5)} className="mt-6 flex flex-wrap items-center gap-5">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-describedby={NEW_TAB_HINT_ID}
+                  className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+                >
+                  <Icon className="size-4" />
+                  {label}
+                </a>
+              ))}
+            </div>
           </div>
 
-          <div className="min-w-0 lg:pl-4">
-            <Portrait />
+          {/* The portrait, with what she does flying in around it. */}
+          <div className="order-first justify-self-center sm:order-none sm:mr-6">
+            <div className="relative">
+              <Image
+                src={portrait}
+                alt={profile.photo.alt}
+                priority
+                sizes="(min-width: 640px) 240px, 176px"
+                className="portrait-in size-44 rounded-full border-4 border-card object-cover object-[50%_20%] shadow-[0_24px_60px_-30px_rgb(44_42_53/0.6)] sm:size-60"
+              />
+
+              {/* Hidden on small screens, where there is no room around the portrait. */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden lg:block">
+                {focusAreas.slice(0, orbit.length).map((area, index) => {
+                  const spot = orbit[index];
+                  return (
+                    <span
+                      key={area.title}
+                      style={
+                        {
+                          "--d": index,
+                          "--fx": spot.from.x,
+                          "--fy": spot.from.y,
+                          "--fr": spot.from.r,
+                        } as CSSProperties
+                      }
+                      className={`orbit-pill absolute ${spot.place} flex items-center gap-2 whitespace-nowrap`}
+                    >
+                      {spot.side === "left" ? (
+                        <span
+                          style={{ "--d": index, "--origin": "right" } as CSSProperties}
+                          className="orbit-link h-px w-6 bg-line-strong"
+                        />
+                      ) : null}
+                      <span className="rounded-full border border-line bg-card/90 px-3 py-1 text-xs text-ink shadow-sm backdrop-blur-sm">
+                        {area.title}
+                      </span>
+                      {spot.side === "right" ? (
+                        <span
+                          style={{ "--d": index, "--origin": "left" } as CSSProperties}
+                          className="orbit-link h-px w-6 bg-line-strong"
+                        />
+                      ) : null}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
-      </section>
-    </HeroPointerProvider>
+      </div>
+    </section>
   );
 }

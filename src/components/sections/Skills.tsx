@@ -1,67 +1,50 @@
-import { SkillChip } from "@/components/skills/SkillChip";
+import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { StaggerItem, StaggerList } from "@/components/ui/Stagger";
+import type { Tint } from "@/components/ui/Section";
+import { TechIcon } from "@/components/ui/TechIcon";
 import { skillGroups } from "@/data/skills";
-import { cn } from "@/lib/cn";
+
+/** A pastel per group, cycled, so each card is told apart at a glance. */
+const groupTints: Tint[] = ["clay", "teal", "wine", "violet", "sage", "amber"];
 
 export function Skills() {
-  const hasOddCount = skillGroups.length % 2 === 1;
-
   return (
-    <Section id="skills" labelledBy="skills-title" numeral="04">
-      <SectionHeading
-        id="skills-title"
-        index="04"
-        eyebrow="Skills"
-        title="A connected engineering ecosystem."
-        description="Skills applied on delivered projects, organized the way I use them — from the language and the backend, to the AI layer, the pipeline and the quality checks that guard production. Hover or tap a technology to see what I use it for."
-      />
-
-      <StaggerList className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" stagger={0.06}>
+    <Section id="skills" title="Skills" tint="clay" description="Technologies I have used on delivered projects.">
+      {/* items-start: each card is as tall as its own content, with no stretched empty space. */}
+      <div className="grid items-start gap-5 sm:grid-cols-2">
         {skillGroups.map((group, index) => {
-          const isLast = index === skillGroups.length - 1;
+          const tint = groupTints[index % groupTints.length];
           return (
-            <StaggerItem
+            <article
               key={group.name}
-              className={cn(
-                group.wide && "lg:col-span-2",
-                isLast && hasOddCount && "md:col-span-2",
-                group.full && "md:col-span-2 lg:col-span-3",
-              )}
+              data-reveal
+              style={
+                {
+                  "--d": index % 2,
+                  "--tint": `var(--color-${tint})`,
+                } as CSSProperties
+              }
+              className="tinted card p-6"
             >
-              <SpotlightCard as="article" labelledBy={`skills-${index}`} className="group/card flex h-full flex-col p-6">
-                <div className="flex items-center justify-between gap-4">
-                  <h3 id={`skills-${index}`} className="flex items-center gap-3 text-lg font-semibold tracking-tight">
-                    <span
-                      aria-hidden="true"
-                      className="size-1.5 rounded-full bg-azure-400 transition-transform duration-300 group-hover/card:scale-150"
-                    />
-                    {group.name}
-                  </h3>{" "}
-                  <span className="font-mono text-xs text-mist-500">
-                    {String(group.core.length + (group.more?.length ?? 0)).padStart(2, "0")}
-                  </span>
-                </div>
+              <h3 className="flex items-center gap-2.5 text-[15px] font-medium">
+                <span aria-hidden="true" className="size-2.5 rounded-full bg-(--tint)" />
+                {group.name}
+              </h3>
 
-                <StaggerList className="mt-5 flex flex-wrap gap-2" stagger={0.04} delay={0.15} ariaLabel={group.name}>
-                  {group.core.map((skill) => (
-                    <SkillChip key={skill.name} skill={skill} />
-                  ))}
-                </StaggerList>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {group.core.map((skill) => (
+                  <li key={skill.name} className="chip" title={skill.role}>
+                    <TechIcon tech={skill.name} className="size-3.5 text-muted" />
+                    {skill.name}
+                  </li>
+                ))}
+              </ul>
 
-                {group.more ? (
-                  <p className="mt-auto pt-5 text-sm leading-relaxed text-mist-500">
-                    <span className="font-mono text-[11px] tracking-wider text-mist-400 uppercase">Also · </span>
-                    {group.more.join(", ")}
-                  </p>
-                ) : null}
-              </SpotlightCard>
-            </StaggerItem>
+              {group.more ? <p className="mt-4 text-sm text-muted">{group.more.join(", ")}</p> : null}
+            </article>
           );
         })}
-      </StaggerList>
+      </div>
     </Section>
   );
 }
