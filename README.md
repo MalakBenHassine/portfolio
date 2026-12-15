@@ -61,7 +61,7 @@ behind the hero), `.orbit-pill` / `.orbit-link` (the labels flying in around the
 | Hero | `[data-enter]` plays a staggered rise on load; the focus-area labels fly in around the portrait (`.orbit-pill`, ≥1024px) and then drift |
 | Everything below | `[data-reveal]` rises as it scrolls in, driven by `RevealObserver` |
 | Stagger | `--d` on an element delays it by `--d × 90ms` |
-| Always on | Drifting hero blobs, the gradient running through the name, the availability dot |
+| Always on | The hero colour washes drifting (`.glow`), the orbit labels floating, the availability dot |
 
 `RevealObserver` marks elements in an effect, after hydration, and the hidden start state lives
 behind the `reveal-ready` class it adds to `<html>` — so without JavaScript nothing is ever hidden.
