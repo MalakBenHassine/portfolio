@@ -20,7 +20,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
-  jobTitle: profile.title,
+  jobTitle: siteConfig.jobTitle,
   description: siteConfig.description,
   url: siteConfig.url,
   email: `mailto:${profile.email}`,

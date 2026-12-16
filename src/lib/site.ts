@@ -11,7 +11,13 @@ function resolveSiteUrl(): string {
 
 export const siteConfig = {
   url: resolveSiteUrl(),
-  title: `${profile.name} — ${profile.title}`,
+  /**
+   * Short enough for a tab and a search result (~55 characters). The full title,
+   * with the availability line, stays on the page itself as the hero badge.
+   */
+  title: `${profile.name} — Software Engineer (Full-Stack · AI)`,
+  /** The role on its own, for structured data. */
+  jobTitle: "Software Engineer — Full-Stack · Applied AI",
   description:
     "Software Engineer — Full-Stack · Applied AI · DevOps. Built AnalyseImpacte at Capgemini Engineering: a 3–5 day aerospace documentation workflow cut to under 10 minutes, shipped through a 9-stage CI/CD pipeline.",
   keywords: [

@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
+import { siteConfig } from "@/lib/site";
 import { getTitleParts } from "@/lib/headline";
 
 const { role, focus, availability } = getTitleParts();
 
-export const alt = `${profile.name} — ${profile.title}`;
+export const alt = `${profile.name} — ${siteConfig.jobTitle}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
