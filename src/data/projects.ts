@@ -46,7 +46,7 @@ export const projects: Project[] = [
     description:
       "Built a multi-user assistant that answers questions from uploaded documents and cites the passage behind every statement — and answers an explicit \"not found\" when the documents do not support an answer.",
     result:
-      "Deployed v0.3.0 on a provisioned VM: 347 backend tests, images signed with cosign and verified by the server before each pull, automatic rollback when a release fails its healthchecks, and 7 Prometheus alert rules on two Grafana-monitored processes.",
+      "Deployed v0.3.0 on a provisioned VM: 347 backend tests (296 of them without a database) and 52 frontend tests on Vitest, images signed with cosign and verified by the server before each pull, automatic rollback when a release fails its healthchecks, and 7 Prometheus alert rules on two Grafana-monitored processes.",
     categories: ["AI", "DevOps", "Full-Stack"],
     tech: [
       "Python",
