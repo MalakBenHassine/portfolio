@@ -20,7 +20,7 @@ export const journey: Milestone[] = [
     title: "Engineering cycle begins",
     place: "Tek-Up University",
     learned:
-      "Three years of software engineering and information systems, with team projects that pushed me through five different stacks.",
+      "Three years of software engineering and information systems, with team projects that pushed me through four different stacks.",
   },
   {
     period: "Jul – Sep 2025",
@@ -37,6 +37,13 @@ export const journey: Milestone[] = [
       "Safety-critical aerospace software taught me what certification demands of a tool: every generated sentence has to trace back to the code it came from.",
   },
   {
+    period: "July 2026",
+    title: "National Engineering Degree",
+    place: "Tek-Up University",
+    learned:
+      "Graduated in Software Engineering & Information Systems, after an end-of-study internship on safety-critical aerospace software.",
+  },
+  {
     period: "2026",
     title: "KnowPilot v0.3.0 deployed, then KB Assistant",
     learned:
@@ -46,11 +53,5 @@ export const journey: Milestone[] = [
     period: "2026",
     title: "Scrum Fundamentals Certified, then the Google Cloud ADK badge",
     learned: "Agile delivery and AI agents, certified where my own projects had already needed them.",
-  },
-  {
-    period: "July 2026",
-    title: "National Engineering Degree",
-    place: "Tek-Up University",
-    learned: "Graduated in Software Engineering & Information Systems, with production work already behind me.",
   },
 ];

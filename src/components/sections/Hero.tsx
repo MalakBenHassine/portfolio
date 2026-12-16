@@ -109,7 +109,7 @@ export function Hero() {
                 className="block font-display text-[4.75rem] leading-[0.86] text-ink sm:text-[7rem] lg:text-[8.5rem]"
               >
                 Malak
-              </span>
+              </span>{" "}
               <span
                 data-sig
                 style={step(3)}

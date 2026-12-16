@@ -27,7 +27,8 @@ export const qualities: Quality[] = [
   },
   {
     name: "Adaptability",
-    proof: "Five stacks delivered: Spring Boot/Angular, .NET Core, Django/Next.js, Symfony, and FastAPI/React.",
+    proof:
+      "Six stacks delivered: Spring Boot/Angular, .NET Core, Django/Next.js, Symfony, Node.js/Express, and FastAPI/React.",
   },
 ];
 

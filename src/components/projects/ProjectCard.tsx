@@ -42,7 +42,7 @@ export function ProjectCard({ project, caseStudyHref }: { project: Project; case
       </h3>
       <p className="mt-0.5 text-sm text-(--tint-deep)">{project.subtitle}</p>
 
-      {featured && project.diagram ? (
+      {project.diagram ? (
         <a
           href={`#arch-${project.diagram}`}
           aria-label={`See the ${project.title} architecture diagram`}
