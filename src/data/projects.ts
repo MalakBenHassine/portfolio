@@ -121,7 +121,7 @@ export const projects: Project[] = [
     subtitle: "Multi-tenant clinic SaaS · Team project",
     problem:
       "A clinic's patients, appointments, consultations and billing each need their own access rules, per clinic.",
-    role: "Team project: built the multi-tenant platform and its role-based access.",
+    role: "Team project.",
     achievement:
       "Four roles separated by NextAuth — admin, doctor, receptionist, patient — over a Django and PostgreSQL backend.",
     impact: "Docker images built automatically by a GitLab CI/CD pipeline.",
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     title: "ApricityHR",
     subtitle: "HR platform with AI · Team of 4",
     problem: "HR teams read every CV by hand before the first interview can even be scheduled.",
-    role: "Team of four: built the backend and the AI layer.",
+    role: "Team of four.",
     achievement:
       "Parsed PDF CVs and ranked each application by an adequacy score — the share of the required skills the candidate matches.",
     impact:
@@ -161,9 +161,9 @@ export const projects: Project[] = [
   {
     slug: "gestion-rdv",
     title: "Gestion-RDV",
-    subtitle: "Appointment scheduling",
+    subtitle: "Appointment scheduling · Team of 4",
     problem: "Booking a doctor's appointment over the phone costs both sides more time than the appointment itself.",
-    role: "Built it alone.",
+    role: "Team of four.",
     achievement:
       "Availability slots generated per doctor at a set interval, booked by patients and confirmed by doctors.",
     impact: "Accounts secured with bcrypt-hashed passwords and JWT access and refresh tokens.",

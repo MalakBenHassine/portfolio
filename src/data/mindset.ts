@@ -17,7 +17,8 @@ export const qualities: Quality[] = [
   },
   {
     name: "Team Spirit",
-    proof: "Three team deliveries — MedFlow, ApricityHR and Event-App — the last two in teams of four.",
+    proof:
+      "Four team deliveries — MedFlow, ApricityHR, Event-App and Gestion-RDV — three of them in teams of four.",
   },
   {
     name: "Drive",

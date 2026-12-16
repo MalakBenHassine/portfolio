@@ -48,7 +48,7 @@ export function Navbar() {
           {profile.name}
         </a>
 
-        <ul className="hidden items-center gap-6 md:flex">
+        <ul className="hidden items-center gap-5 lg:flex">
           {navItems.map((item) => {
             const isActive = item.sections.includes(active);
             return (
@@ -83,7 +83,7 @@ export function Navbar() {
       {/* Small screens: the same sections, as one scrollable row. */}
       <nav
         aria-label="Sections"
-        className="scrollbar-none overflow-x-auto border-t border-line/70 md:hidden"
+        className="scrollbar-none overflow-x-auto border-t border-line/70 lg:hidden"
       >
         <ul className="flex w-max items-center gap-4 px-5 py-2">
           {navItems.map((item) => {

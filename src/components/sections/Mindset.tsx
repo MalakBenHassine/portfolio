@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import portrait from "../../../public/images/malak-profile.webp";
 import { Section } from "@/components/ui/Section";
 import { qualities, whatIBring } from "@/data/mindset";
-import { profile } from "@/data/profile";
 
 /** Where each quality sits around the portrait, and the line that reaches it. */
 const leftColumn = qualities.slice(0, 3);
@@ -31,16 +30,8 @@ export function Mindset() {
       tint="secondary"
       description="Six qualities, each one tied to a delivery that proves it."
     >
-      <div className="space-y-4 text-[15px] leading-relaxed">
-        {profile.about.map((paragraph, index) => (
-          <p key={paragraph} data-reveal style={{ "--d": index } as CSSProperties} className="max-w-3xl">
-            {paragraph}
-          </p>
-        ))}
-      </div>
-
       {/* The portrait at the centre, with the six qualities around it. */}
-      <div data-reveal className="relative mt-12">
+      <div data-reveal className="relative">
         <svg
           aria-hidden="true"
           viewBox="0 0 100 100"

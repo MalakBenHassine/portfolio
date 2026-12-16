@@ -38,11 +38,12 @@ export const siteConfig = {
 } as const;
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "#top", sections: ["top"] },
+  { label: "Home", href: "#top", sections: ["top", "about"] },
   { label: "Impact", href: "#impact", sections: ["impact"] },
   { label: "Architecture", href: "#architecture", sections: ["architecture"] },
   { label: "Experience", href: "#experience", sections: ["journey", "mindset", "process", "experience"] },
   { label: "Projects", href: "#projects", sections: ["projects"] },
   { label: "Skills", href: "#skills", sections: ["skills"] },
-  { label: "Contact", href: "#contact", sections: ["education", "certifications", "contact"] },
+  { label: "Education", href: "#education", sections: ["education", "certifications"] },
+  { label: "Contact", href: "#contact", sections: ["contact"] },
 ];

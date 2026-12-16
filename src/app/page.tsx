@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { About } from "@/components/sections/About";
 import { Architecture } from "@/components/sections/Architecture";
 import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
@@ -53,6 +54,7 @@ export default function HomePage() {
       <Navbar />
       <main id="main">
         <Hero />
+        <About />
         <Impact />
         <Architecture />
         <Journey />

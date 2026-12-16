@@ -4,7 +4,7 @@ import type { Milestone } from "@/lib/types";
 export const journey: Milestone[] = [
   {
     period: "2020",
-    title: "Bachelor's degree in Information Systems Development",
+    title: "Bachelor's program begins",
     place: "ISET Kélibia",
     learned: "Where the fundamentals came from: data modelling, SQL, and the first code written for someone else.",
   },
