@@ -39,9 +39,10 @@ export const siteConfig = {
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "#top", sections: ["top"] },
-  { label: "About", href: "#about", sections: ["about", "impact"] },
-  { label: "Experience", href: "#experience", sections: ["experience", "case-study"] },
+  { label: "Impact", href: "#impact", sections: ["impact"] },
+  { label: "Architecture", href: "#architecture", sections: ["architecture"] },
+  { label: "Experience", href: "#experience", sections: ["journey", "mindset", "process", "experience"] },
   { label: "Projects", href: "#projects", sections: ["projects"] },
-  { label: "Skills", href: "#skills", sections: ["skills", "applied-ai", "achievements"] },
-  { label: "Contact", href: "#contact", sections: ["contact"] },
+  { label: "Skills", href: "#skills", sections: ["skills"] },
+  { label: "Contact", href: "#contact", sections: ["education", "certifications", "contact"] },
 ];
