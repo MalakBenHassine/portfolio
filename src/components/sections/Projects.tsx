@@ -1,40 +1,20 @@
-import type { CSSProperties } from "react";
-import { ProjectCard } from "@/components/projects/ProjectCard";
+import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { Section } from "@/components/ui/Section";
-import type { Tint } from "@/components/ui/Section";
-import { projects } from "@/data/projects";
+import { impactStories } from "@/data/impact";
+import { projectCategories, projects } from "@/data/projects";
 
-/** Each card takes its own pastel, so the grid reads as a set of distinct projects. */
-const cardTints: Tint[] = ["violet", "wine", "teal", "clay", "sage"];
+const caseStudySlugs = impactStories.map((story) => story.id);
 
 export function Projects() {
   return (
     <Section
       id="projects"
-      title="Projects"
-      tint="violet"
-      description="Personal and team projects with public source code. Every claim is checked against the linked repository."
+      eyebrow="Featured projects"
+      title="What I have built"
+      tint="secondary"
+      description="Personal, team and internship work. Everything with public code links to it, so each claim can be checked against the repository."
     >
-      <ul className="grid gap-5 md:grid-cols-2">
-        {projects.map((project, index) => {
-          const tint = cardTints[index % cardTints.length];
-          return (
-            <li
-              key={project.slug}
-              data-reveal
-              style={
-                {
-                  "--d": index % 2,
-                  "--tint": `var(--color-${tint})`,
-                } as CSSProperties
-              }
-              className="tinted"
-            >
-              <ProjectCard project={project} />
-            </li>
-          );
-        })}
-      </ul>
+      <ProjectsGrid projects={projects} categories={projectCategories} caseStudySlugs={caseStudySlugs} />
     </Section>
   );
 }
