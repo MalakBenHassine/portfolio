@@ -15,9 +15,13 @@ npm run lint
 
 ## Page structure
 
-Hero → About → Experience → Projects → Skills → Education → Contact.
+Hero → Engineering impact → Behind the architecture → My journey → Beyond the code → From concept
+to production → Experience → Skills → Projects → Education → Credentials → Contact.
 
-One card, one accent per section, and entrances that play as you scroll: the content still carries the page. Projects only list work whose source code is public; every claim is checked against the linked repository. The AnalyseImpacte internship (Capgemini Engineering) is summarised inside its Experience entry.
+The page is built to answer a recruiter in a few scrolls: what was delivered and what it changed,
+how the systems are actually put together, how the work is done, and only then the lists. Every
+claim is checked against the linked repository or the CV; work without public code (the
+AnalyseImpacte internship at Capgemini Engineering) carries no repository link.
 
 ## Project structure
 
@@ -26,7 +30,8 @@ src/
 ├── app/                  # layout (SEO metadata), page (JSON-LD), OG image, icon, robots, sitemap
 ├── components/
 │   ├── sections/         # One component per page section
-│   ├── projects/         # Project card
+│   ├── architecture/     # Interactive system diagrams — client components
+│   ├── projects/         # Project card, grid with filters, architecture preview
 │   ├── contact/          # Contact form (Formspree / mailto fallback) — client component
 │   ├── layout/           # Navbar, Footer
 │   └── ui/               # Section, ButtonLink, TechIcon sprite, RevealObserver, NewTabHint + icons
@@ -36,32 +41,36 @@ src/
 
 ## Design system
 
-Tokens live in `src/app/globals.css` (`@theme static` — `static` keeps the pastels that are only
-referenced through inline `var()` values from being tree-shaken away):
+Tokens live in `src/app/globals.css` (`@theme static` — `static` keeps the accents that are only
+referenced through inline `var()` values from being tree-shaken away). Six colours, and nothing else:
 
 | Token | Usage |
 | --- | --- |
-| `paper` / `card` | Page background and card surface |
-| `line` / `line-strong` | Borders |
-| `ink` / `body` / `muted` | Headings / body text / secondary text |
-| `wine` / `teal` / `clay` / `violet` / `sage` / `amber` | The six accents: section washes, dots, chips, card shadows |
-| `accent` / `accent-dark` / `accent-soft` | Buttons, links and the focus ring (wine) |
+| `paper` #F6F3F0 / `card` #FFFFFF | Page background and card surface |
+| `primary` #873F57 / `secondary` #C99A8A | The two accents: section washes, dots, chips, card shadows |
+| `soft` #E9DDE0 | The washes behind the hero |
+| `ink` #29272C / `body` / `muted` | Headings / body text / secondary text (ink thinned into paper) |
+| `line` / `line-strong` | Hairlines (ink thinned into paper) |
+| `accent` / `accent-dark` / `accent-soft` | Buttons, links and the focus ring (primary) |
 
-Each section owns one accent: `<Section tint="teal">` sets `--tint`, and the `.tinted` class derives
-`--tint-deep` from it (`color-mix` with ink) for text that has to stay readable on paper.
+Each section owns one accent: `<Section tint="primary">` sets `--tint`, and the `.tinted` class
+derives `--tint-deep` from it (`color-mix` with ink) for text that has to stay readable on paper.
 
 Component classes: `.card` (every panel), `.chip` (every small label), `.tinted` (derives
 `--tint-deep`), `.section-wash` (the accent gradient behind a section), `.glow` (the drifting washes
-behind the hero), `.orbit-pill` / `.orbit-link` (the labels flying in around the portrait).
+behind the hero), `.connector` (an SVG line that draws itself when its section arrives),
+`.diagram-node` (a box in an architecture diagram), `.accordion` (the experience cards).
 
 ### Motion
 
 | Where | How |
 | --- | --- |
-| Hero | `[data-enter]` plays a staggered rise on load; the focus-area labels fly in around the portrait (`.orbit-pill`, ≥1024px) and then drift |
+| Hero | `[data-enter]` plays a staggered rise on load |
 | Everything below | `[data-reveal]` rises as it scrolls in, driven by `RevealObserver` |
-| Stagger | `--d` on an element delays it by `--d × 90ms` |
-| Always on | The hero colour washes drifting (`.glow`), the orbit labels floating, the availability dot |
+| Connectors | SVG lines carry `pathLength="1"` and draw themselves when their section arrives; drawn by default, so they are never missing without JavaScript |
+| Accordions | `<details>` with `interpolate-size: allow-keywords`, so the height animates where the browser supports it and snaps where it does not |
+| Stagger | `--d` on an element delays it by `--d × 80ms` |
+| Always on | The hero colour washes drifting (`.glow`) and the availability dot |
 
 `RevealObserver` marks elements in an effect, after hydration, and the hidden start state lives
 behind the `reveal-ready` class it adds to `<html>` — so without JavaScript nothing is ever hidden.
