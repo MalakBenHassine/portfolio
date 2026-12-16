@@ -9,9 +9,12 @@ const rows = [
   { label: "Problem", key: "problem" },
   { label: "My role", key: "role" },
   { label: "Key achievement", key: "achievement" },
-  { label: "Impact", key: "impact" },
 ] as const;
 
+/**
+ * `impactHref` points at the Engineering Impact card for this project: the card keeps one
+ * sentence, and the full set of numbers is stated once, up there.
+ */
 export function ProjectCard({ project, caseStudyHref }: { project: Project; caseStudyHref?: string }) {
   const headingId = `project-${project.slug}`;
   const featured = project.featured === true;
@@ -59,6 +62,27 @@ export function ProjectCard({ project, caseStudyHref }: { project: Project; case
             <dd className="mt-1 text-[15px] leading-relaxed">{project[row.key]}</dd>
           </div>
         ))}
+
+        <div>
+          <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">Impact</dt>
+          <dd className="mt-1 text-[15px] leading-relaxed">
+            {project.impact}
+            {caseStudyHref ? (
+              <>
+                {" "}
+                <a
+                  href={caseStudyHref}
+                  className="group font-medium whitespace-nowrap text-(--tint-deep) underline-offset-4 hover:underline"
+                >
+                  See full impact
+                  <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-1">
+                    {" →"}
+                  </span>
+                </a>
+              </>
+            ) : null}
+          </dd>
+        </div>
       </dl>
 
       <p className="mt-5 text-sm text-muted">{project.tech.join(" · ")}</p>
@@ -83,17 +107,6 @@ export function ProjectCard({ project, caseStudyHref }: { project: Project; case
           </a>
         ))}
 
-        {caseStudyHref ? (
-          <a
-            href={caseStudyHref}
-            className="group inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent"
-          >
-            Case study
-            <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">
-              →
-            </span>
-          </a>
-        ) : null}
       </div>
     </article>
   );

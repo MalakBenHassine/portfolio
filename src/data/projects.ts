@@ -22,7 +22,7 @@ export const projects: Project[] = [
     achievement:
       "A 10-node LangGraph workflow grades its own evidence, retries within bounds and abstains when the documents do not support an answer, while PostgreSQL row-level security filters documents before retrieval. Models and vector stores sit behind swappable ports, so a local Ollama model replaces a hosted one without touching the workflow.",
     impact:
-      "An 88-question evaluation set blocks the merge: 98.9% correct abstention, 0 cross-tenant leaks, at most 6 model calls per question. Images are signed with cosign and carry an SBOM, the Helm chart is verified on a k3s cluster, and one k6 run took the slowest answers from 10 s to 0.76 s.",
+      "An 88-question evaluation set blocks the merge, on 98.9% correct abstention and 0 cross-tenant leaks.",
     categories: ["AI", "Backend", "DevOps"],
     tech: [
       "Python",
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     achievement:
       "A deterministic AST parser reads the C code and feeds a local LLM (Ollama, qwen2.5-coder) that may only use what the parser found — safeguards reject anything that is not in the source. Impacts are classified against the requirements on 4 severity levels with DO-178C traceability and CSV export, and a conversational copilot routes about 80% of questions without calling the model at all.",
     impact:
-      "The update cycle went from 3–5 days to under 10 minutes. The 9-stage Jenkins pipeline (SonarQube, Trivy, Nexus, Docker, smoke tests, automatic rollback) held 100% success under JMeter with 50 concurrent users, with 0 critical vulnerabilities across 1,686 OWASP ZAP requests.",
+      "The update cycle went from 3–5 days to under 10 minutes, with 0 critical vulnerabilities across 1,686 OWASP ZAP requests.",
     categories: ["AI", "Full-Stack", "DevOps"],
     tech: [
       "Java 21",
@@ -83,7 +83,7 @@ export const projects: Project[] = [
     achievement:
       "Two models share the work — one answers from the retrieved passages, a second capped at 300 tokens checks the subject — and every answer cites the passage behind it, or says the documents do not contain one.",
     impact:
-      "347 backend tests (296 of them without a database) and 52 frontend tests, images signed with cosign and verified by the server before each pull, automatic rollback when a release fails its healthchecks, and 7 Prometheus alert rules. Two production defects are now regression tests.",
+      "v0.3.0 runs behind 347 backend and 52 frontend tests, with signed images verified before every pull and automatic rollback when a release fails its healthchecks.",
     categories: ["AI", "Backend", "DevOps"],
     tech: [
       "Python",

@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
-import { aiNativeNote, feedbackLoop, processSteps } from "@/data/process";
+import { feedbackLoop, processSteps } from "@/data/process";
 
 export function Process() {
   return (
@@ -62,14 +62,6 @@ export function Process() {
           </span>{" "}
           · {feedbackLoop.label}
         </p>
-      </div>
-
-      <div data-reveal className="card mt-10 p-6">
-        <h3 className="flex items-center gap-2.5 text-[17px]">
-          <span aria-hidden="true" className="size-2.5 rounded-full bg-(--tint)" />
-          {aiNativeNote.title}
-        </h3>
-        <p className="mt-3 max-w-3xl pl-5 text-[15px] leading-relaxed">{aiNativeNote.body}</p>
       </div>
     </Section>
   );

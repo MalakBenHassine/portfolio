@@ -9,7 +9,6 @@ export const experience: ExperienceItem[] = [
     featured: true,
     summary: "A 3–5 day manual update of a certified DO-178C document, delivered at under 10 minutes.",
     context: ["AnalyseImpacte", "Aerospace · Safety-Critical", "DO-178C · DAL A", "4 Scrum sprints", "9-stage Jenkins pipeline"],
-    impact: { before: "3–5 days", after: "< 10 min", label: "Design-document update cycle" },
     highlights: [
       "Reduced the update cycle of a certified aeronautical design document (DO-178C, DAL A) from 3–5 days to under 10 minutes by designing AnalyseImpacte end to end for a major aerospace client, over 4 Scrum sprints",
       "Automated cross-impact classification between C code and requirements (SRD) on 4 severity levels, with full DO-178C traceability (Refined / Extended / Derived) and CSV export",

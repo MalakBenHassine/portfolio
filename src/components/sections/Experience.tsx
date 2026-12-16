@@ -54,13 +54,6 @@ export function Experience() {
               <div className="px-5 pb-6 sm:px-6 sm:pl-20">
                 {item.context ? <p className="text-sm text-muted">{item.context.join(" · ")}</p> : null}
 
-                {item.impact ? (
-                  <p className="mt-4 rounded-lg bg-(--tint)/12 px-4 py-3 text-sm text-ink">
-                    <span className="text-muted">{item.impact.label}:</span> {item.impact.before} →{" "}
-                    <strong className="font-semibold text-(--tint-deep)">{item.impact.after}</strong>
-                  </p>
-                ) : null}
-
                 <ul className="mt-4 space-y-2.5 text-[15px] leading-relaxed">
                   {item.highlights.map((highlight) => (
                     <li key={highlight} className="flex gap-3">

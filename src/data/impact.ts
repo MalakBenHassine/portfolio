@@ -32,10 +32,11 @@ export const impactStories: ImpactStory[] = [
     contribution:
       "Designed the architecture, the evaluation gate and the deployment, and documented every decision in 22 architecture decision records.",
     solution:
-      "A 10-node LangGraph workflow grades its own evidence, retries within bounds and abstains when the documents do not support an answer; PostgreSQL row-level security filters documents before retrieval, and the Helm chart deploys cosign-signed images carrying an SBOM.",
+      "A 10-node LangGraph workflow grades its own evidence, retries within bounds and abstains when the documents do not support an answer; PostgreSQL row-level security filters documents before retrieval, and the Helm chart, verified on a k3s cluster, deploys cosign-signed images carrying an SBOM.",
     results: [
       "0 cross-tenant leaks",
       "98.9% correct abstention on an 88-question gate that blocks merges",
+      "At most 6 model calls per question",
       "Slowest answers from 10 s to 0.76 s under k6",
     ],
     diagram: "kb-assistant",
@@ -48,10 +49,10 @@ export const impactStories: ImpactStory[] = [
       "A private document assistant only earns its place once it stays reliable in production, release after release.",
     contribution: "Built and operated it alone, from the first commit to the deployed release.",
     solution:
-      "Two models share the work — one answers, a second capped at 300 tokens checks the subject — container images are signed and verified before every pull, and a release that fails its healthchecks rolls back on its own.",
+      "Two models share the work — one answers, a second capped at 300 tokens checks the subject — container images are signed and verified before every pull, a release that fails its healthchecks rolls back on its own, and 7 Prometheus alert rules watch it afterwards.",
     results: [
       "v0.3.0 deployed",
-      "347 backend and 52 frontend tests, 23 architecture decision records",
+      "347 backend tests (296 of them without a database) and 52 frontend tests, 23 architecture decision records",
       "2 production defects turned into regression tests",
     ],
     diagram: "knowpilot",

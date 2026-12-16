@@ -103,6 +103,21 @@ export interface ProcessStep {
   example: string;
 }
 
+export interface AgentTool {
+  name: string;
+  /** Where this agent was used, as a plain list. */
+  projects: string;
+}
+
+export interface AgentStep {
+  /** "01" … "05". */
+  number: string;
+  title: string;
+  caption: string;
+  /** What backs the step up, where something does. */
+  evidence?: string;
+}
+
 export interface ExperienceItem {
   role: string;
   company: string;
@@ -115,8 +130,6 @@ export interface ExperienceItem {
   context?: string[];
   highlights: string[];
   tech: string[];
-  /** Headline measurable impact, shown prominently under the context tags. */
-  impact?: { before: string; after: string; label: string };
 }
 
 export type ProjectLinkKind = "github" | "demo";
