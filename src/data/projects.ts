@@ -11,6 +11,34 @@ export const projectCategories: ProjectCategory[] = ["Full-Stack", "AI", "DevOps
  */
 export const projects: Project[] = [
   {
+    slug: "kb-assistant",
+    visual: "citations",
+    title: "KB Assistant",
+    subtitle: "Multi-tenant RAG assistant · Production-grade",
+    description:
+      "Built a multi-tenant knowledge-base assistant that answers questions in natural language with citations, drawn only from the documents the asker is allowed to read: authorization is enforced by PostgreSQL row-level security before retrieval, and a 10-node LangGraph workflow (rewrite, retrieve, grade, rerank, generate, validate citations) grades its own evidence, retries within bounds and abstains when the documents do not support an answer.",
+    result:
+      "Every pull request is measured against a versioned 88-question evaluation set that blocks the merge: 98.9% correct abstention and 0 cross-tenant leaks, with at most 6 model calls per question. The LLM, embeddings and vector store sit behind swappable ports (OpenAI or local models through Ollama), documented in 22 ADRs; images are multi-arch, signed with cosign and shipped with an SBOM; and the Helm chart runs on a verified k3s cluster. One k6 run took the slowest answers from 10 s to 0.76 s.",
+    categories: ["AI", "DevOps", "Full-Stack"],
+    tech: [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "PostgreSQL",
+      "pgvector",
+      "Pinecone",
+      "Redis",
+      "Celery",
+      "Next.js",
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "OpenTelemetry",
+      "GitHub Actions",
+    ],
+    links: [{ kind: "github", label: "Source code", href: "https://github.com/MalakBenHassine/kb-assistant" }],
+  },
+  {
     slug: "knowpilot",
     visual: "citations",
     title: "KnowPilot",
