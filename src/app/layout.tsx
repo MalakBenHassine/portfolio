@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import type { ReactNode } from "react";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/lib/site";
@@ -8,6 +8,15 @@ import "./globals.css";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+});
+
+/** The display face: the name, the statement, the section titles that carry the page. */
+const displaySerif = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -56,8 +65,19 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geistSans.variable} ${displaySerif.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh overflow-x-clip antialiased">
+        {/*
+          The opening animation belongs to the first page of a browsing session. This runs
+          before the first paint: on any later page it marks the document, and the hero
+          renders already settled instead of replaying itself.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('mbh-intro'))document.documentElement.setAttribute('data-intro','seen');else sessionStorage.setItem('mbh-intro','1')}catch(e){}",
+          }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-medium focus:text-white"

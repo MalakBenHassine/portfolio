@@ -56,6 +56,9 @@ referenced through inline `var()` values from being tree-shaken away). Six colou
 Each section owns one accent: `<Section tint="primary">` sets `--tint`, and the `.tinted` class
 derives `--tint-deep` from it (`color-mix` with ink) for text that has to stay readable on paper.
 
+Typography: Geist Sans for text, Geist Mono for labels and dates, and Instrument Serif
+(`font-display`) for the name and the statement that open the page.
+
 Component classes: `.card` (every panel), `.chip` (every small label), `.tinted` (derives
 `--tint-deep`), `.section-wash` (the accent gradient behind a section), `.glow` (the drifting washes
 behind the hero), `.connector` (an SVG line that draws itself when its section arrives),
@@ -65,7 +68,7 @@ behind the hero), `.connector` (an SVG line that draws itself when its section a
 
 | Where | How |
 | --- | --- |
-| Hero | `[data-enter]` plays a staggered rise on load |
+| Hero | The signature: `[data-sig]` elements rise, `[data-sig="name"]` lifts from behind its baseline, `[data-sig="mask"]` reveals the portrait through its arch. It plays on the first page of a browsing session only — an inline script in the layout marks `data-intro="seen"` on `<html>` before the first paint, and the CSS is gated on its absence |
 | Everything below | `[data-reveal]` rises as it scrolls in, driven by `RevealObserver` |
 | Connectors | SVG lines carry `pathLength="1"` and draw themselves when their section arrives; drawn by default, so they are never missing without JavaScript |
 | Accordions | `<details>` with `interpolate-size: allow-keywords`, so the height animates where the browser supports it and snaps where it does not |
