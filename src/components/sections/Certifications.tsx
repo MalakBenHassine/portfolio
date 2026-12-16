@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { certifications, languages } from "@/data/profile";
 
-export function Certifications() {
+export function Certifications({ tint }: SectionTintProps) {
   return (
-    <Section id="certifications" eyebrow="Credentials" title="Certifications & Languages" tint="secondary">
+    <Section id="certifications" eyebrow="Credentials" title="Certifications & Languages" tint={tint}>
       <div className="grid gap-5 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <ul className="grid items-start gap-5 sm:grid-cols-2">
           {certifications.map((item, index) => (

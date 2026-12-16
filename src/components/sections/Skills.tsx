@@ -1,19 +1,19 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
-import type { Tint } from "@/components/ui/Section";
+import type { SectionTintProps, Tint } from "@/components/ui/Section";
 import { TechIcon } from "@/components/ui/TechIcon";
 import { skillGroups } from "@/data/skills";
 
 /** The two accents alternate down the grid, so neighbouring cards are told apart. */
 const groupTints: Tint[] = ["primary", "secondary"];
 
-export function Skills() {
+export function Skills({ tint }: SectionTintProps) {
   return (
     <Section
       id="skills"
       eyebrow="Technical skills"
       title="What I build with"
-      tint="primary"
+      tint={tint}
       description="Technologies used on delivered projects. No levels, no percentages — the projects above show the depth."
     >
       {/* items-start: each card is as tall as its own content, with no stretched empty space. */}

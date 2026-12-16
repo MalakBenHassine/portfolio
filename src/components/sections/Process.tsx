@@ -1,14 +1,15 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { feedbackLoop, processSteps } from "@/data/process";
 
-export function Process() {
+export function Process({ tint }: SectionTintProps) {
   return (
     <Section
       id="process"
       eyebrow="From concept to production"
       title="How I work"
-      tint="primary"
+      tint={tint}
       description="Six steps, each with something I actually did at that step."
     >
       <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

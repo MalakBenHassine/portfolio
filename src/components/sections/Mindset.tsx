@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import portrait from "../../../public/images/malak-profile.webp";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { qualities, whatIBring } from "@/data/mindset";
 
 /** Where each quality sits around the portrait, and the line that reaches it. */
@@ -21,13 +22,13 @@ function QualityCard({ quality, index }: { quality: { name: string; proof: strin
   );
 }
 
-export function Mindset() {
+export function Mindset({ tint }: SectionTintProps) {
   return (
     <Section
       id="mindset"
       eyebrow="Beyond the code"
       title="Engineering mindset"
-      tint="secondary"
+      tint={tint}
       description="Six qualities, each one tied to a delivery that proves it."
     >
       {/* The portrait at the centre, with the six qualities around it. */}

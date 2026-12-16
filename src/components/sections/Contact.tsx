@@ -3,16 +3,17 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { NEW_TAB_HINT_ID } from "@/components/ui/NewTabHint";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { DownloadIcon } from "@/components/ui/icons/DownloadIcon";
 import { profile } from "@/data/profile";
 
-export function Contact() {
+export function Contact({ tint }: SectionTintProps) {
   return (
     <Section
       id="contact"
       eyebrow="Contact"
       title="Let's Build Something Meaningful Together."
-      tint="primary"
+      tint={tint}
       description="Open to full-time software engineering roles in Tunisia and internationally."
     >
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">

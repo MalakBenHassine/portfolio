@@ -1,14 +1,15 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { journey } from "@/data/journey";
 
-export function Journey() {
+export function Journey({ tint }: SectionTintProps) {
   return (
     <Section
       id="journey"
       eyebrow="My journey"
       title="Growth & milestones"
-      tint="primary"
+      tint={tint}
       description="Six years, read as progression: what each step added, not only when it happened."
     >
       <ol className="relative space-y-8 border-l border-line pl-6 sm:pl-8">

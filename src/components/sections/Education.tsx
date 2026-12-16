@@ -1,14 +1,15 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { education } from "@/data/profile";
 
-export function Education() {
+export function Education({ tint }: SectionTintProps) {
   return (
     <Section
       id="education"
       eyebrow="Education"
       title="Degrees"
-      tint="primary"
+      tint={tint}
       indicators={["2 degrees", "6 years of higher education", "2 certifications"]}
     >
       <ol className="relative space-y-6 border-l border-line pl-6 sm:pl-8">

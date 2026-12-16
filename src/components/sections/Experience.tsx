@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { experience } from "@/data/experience";
 
 /** Initials stand in for a company logo: no mark is used without permission. */
@@ -11,13 +12,13 @@ function initials(company: string): string {
     .join("");
 }
 
-export function Experience() {
+export function Experience({ tint }: SectionTintProps) {
   return (
     <Section
       id="experience"
       eyebrow="Professional experience"
       title="Internships, and what came out of them"
-      tint="secondary"
+      tint={tint}
       indicators={["3 internships", "About 13 months of professional experience"]}
     >
       <ol className="space-y-4">

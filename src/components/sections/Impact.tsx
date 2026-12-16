@@ -1,16 +1,17 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { impactStories } from "@/data/impact";
 
 const rowLabels = ["Initial problem", "My contribution", "Solution built", "Measurable impact"] as const;
 
-export function Impact() {
+export function Impact({ tint }: SectionTintProps) {
   return (
     <Section
       id="impact"
       eyebrow="Engineering impact"
       title="What I actually delivered"
-      tint="primary"
+      tint={tint}
       description="Three systems, each one told the same way: the problem as I found it, what I contributed, what was built, and what changed once it ran."
     >
       <ol className="space-y-6">

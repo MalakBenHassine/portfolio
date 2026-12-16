@@ -1,15 +1,16 @@
 import type { CSSProperties } from "react";
 import { Section } from "@/components/ui/Section";
+import type { SectionTintProps } from "@/components/ui/Section";
 import { TechIcon } from "@/components/ui/TechIcon";
 import { agentPrinciple, agentSteps, agentTools } from "@/data/process";
 
-export function AgentWorkflow() {
+export function AgentWorkflow({ tint }: SectionTintProps) {
   return (
     <Section
       id="agents"
       eyebrow="AI coding agents"
       title="How I work with AI coding agents"
-      tint="secondary"
+      tint={tint}
       description="AI writes code fast. I make sure it is right."
     >
       {/* The two agents, and the projects they were used on. */}

@@ -4,6 +4,15 @@ import { cn } from "@/lib/cn";
 /** The two brand accents. Each section owns one: wash, underline, chips, card shadow. */
 export type Tint = "primary" | "secondary";
 
+/**
+ * What every section of the home page takes: the accent is not the section's own choice,
+ * it comes from where the section sits in the page, so the two alternate however the page
+ * is reordered.
+ */
+export interface SectionTintProps {
+  tint: Tint;
+}
+
 /** Sets the accent a subtree reads through `--tint` (and `--tint-deep`, via `.tinted`). */
 export function tintStyle(tint: Tint): CSSProperties {
   return { "--tint": `var(--color-${tint})` } as CSSProperties;

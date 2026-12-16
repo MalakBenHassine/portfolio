@@ -22,6 +22,27 @@ import { education, profile } from "@/data/profile";
 import { skillGroups } from "@/data/skills";
 import { siteConfig } from "@/lib/site";
 
+/**
+ * Every section of the page below the hero, in the order it is read. The accent alternates
+ * with the position in this list — bordeaux, rose, bordeaux — so moving a section here is
+ * enough: the page keeps alternating without a colour being set anywhere by hand.
+ */
+const sections = [
+  { id: "about", Section: About },
+  { id: "impact", Section: Impact },
+  { id: "architecture", Section: Architecture },
+  { id: "journey", Section: Journey },
+  { id: "mindset", Section: Mindset },
+  { id: "process", Section: Process },
+  { id: "agents", Section: AgentWorkflow },
+  { id: "experience", Section: Experience },
+  { id: "projects", Section: Projects },
+  { id: "skills", Section: Skills },
+  { id: "education", Section: Education },
+  { id: "certifications", Section: Certifications },
+  { id: "contact", Section: Contact },
+];
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -55,19 +76,9 @@ export default function HomePage() {
       <Navbar />
       <main id="main">
         <Hero />
-        <About />
-        <Impact />
-        <Architecture />
-        <Journey />
-        <Mindset />
-        <Process />
-        <AgentWorkflow />
-        <Experience />
-        <Skills />
-        <Projects />
-        <Education />
-        <Certifications />
-        <Contact />
+        {sections.map(({ id, Section: SectionBlock }, index) => (
+          <SectionBlock key={id} tint={index % 2 === 0 ? "primary" : "secondary"} />
+        ))}
       </main>
       <Footer />
     </>
