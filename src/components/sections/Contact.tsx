@@ -10,12 +10,18 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      title="Get in touch"
-      tint="teal"
+      eyebrow="Contact"
+      title="Let's Build Something Meaningful Together."
+      tint="primary"
       description="Open to full-time software engineering roles in Tunisia and internationally."
     >
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div data-reveal>
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1 text-[13px] text-muted">
+            <span aria-hidden="true" className="dot-pulse size-1.5 rounded-full bg-accent" />
+            Open to Work
+          </p>
+
           <dl className="space-y-4 text-[15px]">
             <div>
               <dt className="text-sm text-muted">Email</dt>

@@ -1,11 +1,15 @@
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { About } from "@/components/sections/About";
+import { Architecture } from "@/components/sections/Architecture";
 import { Certifications } from "@/components/sections/Certifications";
 import { Contact } from "@/components/sections/Contact";
 import { Education } from "@/components/sections/Education";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
+import { Impact } from "@/components/sections/Impact";
+import { Journey } from "@/components/sections/Journey";
+import { Mindset } from "@/components/sections/Mindset";
+import { Process } from "@/components/sections/Process";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { NewTabHint } from "@/components/ui/NewTabHint";
@@ -49,10 +53,14 @@ export default function HomePage() {
       <Navbar />
       <main id="main">
         <Hero />
-        <About />
+        <Impact />
+        <Architecture />
+        <Journey />
+        <Mindset />
+        <Process />
         <Experience />
-        <Projects />
         <Skills />
+        <Projects />
         <Education />
         <Certifications />
         <Contact />
