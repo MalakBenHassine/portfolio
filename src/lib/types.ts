@@ -21,6 +21,8 @@ export type IconName =
 export interface ImageAsset {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
 }
 
 export interface Profile {
@@ -116,7 +118,10 @@ export interface Project {
   tech: string[];
   links: ProjectLink[];
   visual: ProjectVisualKind;
-  /** Real screenshot; replaces the illustrative visual when provided. */
+  /**
+   * Screenshot of the running project. Optional on purpose: the card shows the slot
+   * only when one is declared, so no placeholder or broken frame is ever rendered.
+   */
   image?: ImageAsset;
 }
 

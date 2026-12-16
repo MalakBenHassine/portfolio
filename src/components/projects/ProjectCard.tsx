@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { NEW_TAB_HINT_ID } from "@/components/ui/NewTabHint";
 import { ExternalLinkIcon } from "@/components/ui/icons/ExternalLinkIcon";
 import { GithubIcon } from "@/components/ui/icons/GithubIcon";
@@ -8,6 +9,17 @@ export function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article aria-labelledby={headingId} className="card flex h-full flex-col p-6">
+      {project.image ? (
+        <Image
+          src={project.image.src}
+          alt={project.image.alt}
+          width={project.image.width ?? 1280}
+          height={project.image.height ?? 800}
+          sizes="(min-width: 768px) 460px, 100vw"
+          className="mb-5 w-full rounded-lg border border-line object-cover"
+        />
+      ) : null}
+
       <p className="flex flex-wrap gap-1.5">
         {project.categories.map((category) => (
           <span
