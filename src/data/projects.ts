@@ -69,7 +69,7 @@ export const projects: Project[] = [
     title: "CareerMatch",
     subtitle: "RAG-based HR matching engine",
     description:
-      "Matched candidates to job postings with 90% scoring accuracy, combining semantic search (Sentence-Transformers embeddings in Qdrant) with a local LLM.",
+      "Matched candidates to job postings by combining semantic search (Sentence-Transformers embeddings in Qdrant) with a local LLM.",
     result: "Generated 10 personalized interview questions per match with Llama 3.2 on Ollama, served through a FastAPI API and a Streamlit interface.",
     categories: ["AI"],
     tech: ["Python", "FastAPI", "Sentence-Transformers", "Qdrant", "Ollama", "Streamlit", "Docker Compose"],

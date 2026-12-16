@@ -23,14 +23,13 @@ export const skillGroups: SkillGroup[] = [
       { name: "FastAPI", role: "AI service endpoints" },
       { name: "Node.js", role: "Lightweight servers" },
     ],
-    more: ["Spring Data JPA", "Symfony", "Maven", "REST APIs", "Swagger/OpenAPI", "JWT", "RBAC"],
+    more: ["Spring Data JPA", "Symfony", "REST APIs", "Swagger/OpenAPI", "JWT", "RBAC"],
   },
   {
     name: "Frontend",
     core: [
       { name: "Angular", role: "Frontend engineering" },
       { name: "React", role: "Component UIs" },
-      { name: "Vue.js", role: "Reactive interfaces" },
       { name: "Tailwind CSS", role: "Design systems" },
     ],
     more: ["Bootstrap"],
@@ -44,7 +43,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Sentence Transformers", role: "Semantic embeddings" },
       { name: "Machine Learning", role: "Predictive models" },
     ],
-    more: ["Text-to-SQL", "Qdrant", "Deep Learning"],
+    more: ["Text-to-SQL", "Qdrant"],
   },
   {
     name: "DevOps & CI/CD",
@@ -87,7 +86,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Static Analysis", role: "Code health" },
       { name: "Testing", role: "Unit & smoke tests" },
     ],
-    more: ["Load testing", "Scrum/Agile", "MVC", "N-tier", "Microservices"],
+    more: ["Load testing", "Scrum/Agile", "MVC", "N-tier", "Hexagonal architecture"],
   },
   {
     // Practiced in university labs (as stated on the CV), not on a delivered project.
