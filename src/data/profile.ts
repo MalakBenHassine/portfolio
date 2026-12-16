@@ -1,4 +1,4 @@
-import type { Certification, EducationItem, FocusArea, LanguageItem, Profile } from "@/lib/types";
+import type { Certification, EducationItem, LanguageItem, Profile } from "@/lib/types";
 
 export const profile: Profile = {
   name: "Malak Ben Hassine",
@@ -8,10 +8,10 @@ export const profile: Profile = {
    * Split for display by `getTitleParts` (src/lib/headline.ts) — edit it only here.
    */
   title: "Software Engineer — Full-Stack · Applied AI · DevOps | Open to full-time opportunities (Tunisia & international)",
-  headline:
-    "I build production-ready software, automate complex engineering workflows, and integrate AI where it creates real value.",
-  tagline:
-    "I turn multi-day manual engineering processes into automated pipelines that run in minutes.",
+  role: "Software Engineer | Full-Stack & AI Engineering",
+  headline: "Turning ideas into intelligent software solutions.",
+  support:
+    "I build, integrate and deploy intelligent software systems — combining software engineering, AI and cloud technologies to turn complex problems into production-ready solutions.",
   email: "benhassinemalak4@gmail.com",
   location: "Based in Tunisia · Open to international",
   github: "https://github.com/MalakBenHassine",
@@ -29,29 +29,6 @@ export const profile: Profile = {
   },
   cvPath: "/cv/Malak-Ben-Hassine-CV.pdf",
 };
-
-export const focusAreas: FocusArea[] = [
-  {
-    icon: "code",
-    title: "Full-Stack Engineering",
-    items: ["Java", "Spring Boot", "Angular", "React", "Python"],
-  },
-  {
-    icon: "sparkles",
-    title: "Applied AI",
-    items: ["LLMs", "Ollama", "RAG", "AI Automation"],
-  },
-  {
-    icon: "infinity",
-    title: "DevOps",
-    items: ["Docker", "Jenkins", "GitLab CI/CD", "Monitoring"],
-  },
-  {
-    icon: "shield",
-    title: "Software Quality",
-    items: ["Testing", "SonarQube", "Trivy", "OWASP ZAP"],
-  },
-];
 
 export const education: EducationItem[] = [
   {

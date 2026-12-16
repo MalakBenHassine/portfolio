@@ -7,6 +7,7 @@ export const experience: ExperienceItem[] = [
     location: "Tunisia",
     period: "Feb 2026 – Jun 2026",
     featured: true,
+    summary: "A 3–5 day manual update of a certified DO-178C document, delivered at under 10 minutes.",
     context: ["AnalyseImpacte", "Aerospace · Safety-Critical", "DO-178C · DAL A", "4 Scrum sprints", "9-stage Jenkins pipeline"],
     impact: { before: "3–5 days", after: "< 10 min", label: "Design-document update cycle" },
     highlights: [
@@ -30,13 +31,13 @@ export const experience: ExperienceItem[] = [
       "Prometheus",
       "Grafana",
     ],
-    caseStudy: { label: "AnalyseImpacte case study", href: "#case-study" },
   },
   {
     role: "Software Engineering Intern",
     company: "Crosschain Solutions",
     location: "Tunisia",
     period: "Jul 2025 – Sep 2025",
+    summary: "Specifications for 3 modules, then the JWT-secured APIs behind them.",
     context: ["Tokenized micro-donation platform"],
     highlights: [
       "Unblocked the team's sprint planning by writing the technical specifications of 3 functional modules, from requirements gathered directly with stakeholders",
@@ -49,6 +50,7 @@ export const experience: ExperienceItem[] = [
     company: "Lézard Com",
     location: "Tunisia",
     period: "Feb 2023 – Jun 2023",
+    summary: "A complete guesthouse rental application, delivered alone.",
     context: ["Guesthouse rental application"],
     highlights: [
       "Delivered, alone, a complete guesthouse rental application — from the normalized MySQL data model to the Spring Boot API secured with Spring Security and the Angular interface",

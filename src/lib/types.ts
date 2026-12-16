@@ -1,22 +1,4 @@
-export type ProjectCategory = "Full-Stack" | "AI" | "DevOps";
-
-export type IconName =
-  | "code"
-  | "sparkles"
-  | "infinity"
-  | "shield"
-  | "bolt"
-  | "beaker"
-  | "activity"
-  | "server"
-  | "monitor"
-  | "briefcase"
-  | "mapPin"
-  | "graduation"
-  | "file"
-  | "scan"
-  | "database"
-  | "container";
+export type ProjectCategory = "AI" | "Full-Stack" | "Backend" | "DevOps";
 
 export interface ImageAsset {
   src: string;
@@ -30,54 +12,95 @@ export interface Profile {
   firstName: string;
   /** Exact professional headline: "<role> — <focus> | <availability>". Also used as the GitHub bio. */
   title: string;
-  /** Short value proposition shown in the Hero. */
+  /** The role as the hero shows it, under the name. */
+  role: string;
+  /** The one-line promise of the whole portfolio. */
   headline: string;
-  /** Outcome-driven one-liner, reused in the Engineering Impact section and OG image. */
-  tagline: string;
+  /** The paragraph under the headline. */
+  support: string;
   email: string;
   location: string;
   github: string;
   linkedin: string;
   /** One entry per paragraph. */
   about: string[];
-  /** Professional portrait under /public (shown in the Hero and About). */
+  /** Professional portrait under /public (shown in the Hero and Beyond the Code). */
   photo: ImageAsset & { width: number; height: number };
   /** Path under /public to the downloadable CV. */
   cvPath: string;
 }
 
-export interface IdentityFact {
-  icon: IconName;
+/**
+ * One of the three strongest deliveries, told in four rows:
+ * initial problem → my contribution → solution built → measurable impact.
+ */
+export interface ImpactStory {
+  id: string;
+  title: string;
+  context: string;
+  problem: string;
+  contribution: string;
+  solution: string;
+  /** Short, verified outcomes. The first one is shown large. */
+  results: string[];
+  /** Id of the architecture diagram that explains this system. */
+  diagram?: string;
+}
+
+export interface DiagramNode {
+  id: string;
+  /** Two short words at most: the label is drawn inside the box. */
   label: string;
-  value?: string;
-  detail?: string;
-  /** Render the exact professional title (profile.title) instead of value/detail. */
-  isTitle?: boolean;
+  /** Second line of the box: the technology behind it. */
+  tech: string;
+  /** One or two lines, shown when the component is hovered, clicked or focused. */
+  detail: string;
+  /** Top-left corner inside the diagram's 1000-wide viewBox. */
+  x: number;
+  y: number;
 }
 
-export interface FocusArea {
-  icon: IconName;
-  title: string;
-  items: string[];
+export interface DiagramEdge {
+  from: string;
+  to: string;
+  /** A path that exists but is not the main flow (a second adapter, a probe). */
+  dashed?: boolean;
 }
 
-export interface ImpactPillar {
-  icon: IconName;
+export interface SystemDiagram {
+  id: string;
   title: string;
-  /** Short headline metric shown large on the card. */
-  metric: string;
+  /** What the diagram shows, in one line. */
+  summary: string;
+  /** Where the facts in this diagram come from. */
+  source: string;
+  height: number;
+  nodes: DiagramNode[];
+  edges: DiagramEdge[];
+}
+
+export interface Milestone {
+  period: string;
+  title: string;
+  place?: string;
+  /** What this step taught or produced. One line. */
+  learned: string;
+}
+
+export interface Quality {
+  name: string;
+  /** The real delivery that proves it. */
   proof: string;
-  /** Technologies behind the proof, highlighted on hover. */
-  tech: string[];
 }
 
-export interface Stat {
-  value: number;
-  suffix?: string;
-  /** Zero-pad the displayed number to this many digits (e.g. 3 → "03"). */
-  pad?: number;
-  label: string;
-  detail?: string;
+export interface ProcessStep {
+  /** "01" … "06". */
+  number: string;
+  title: string;
+  /** What the step means in my work. */
+  caption: string;
+  /** A real example, from a delivered project. */
+  example: string;
 }
 
 export interface ExperienceItem {
@@ -86,14 +109,14 @@ export interface ExperienceItem {
   location: string;
   period: string;
   featured?: boolean;
+  /** The one-line result shown while the card is collapsed. */
+  summary: string;
   /** Short context tags (project, domain, standards). */
   context?: string[];
   highlights: string[];
   tech: string[];
   /** Headline measurable impact, shown prominently under the context tags. */
   impact?: { before: string; after: string; label: string };
-  /** In-page link to a detailed case study of this experience. */
-  caseStudy?: { label: string; href: `#${string}` };
 }
 
 export type ProjectLinkKind = "github" | "demo";
@@ -104,80 +127,23 @@ export interface ProjectLink {
   href: string;
 }
 
-/** Illustrative, code-drawn preview styles shared by all project cards. */
-export type ProjectVisualKind = "citations" | "matching" | "clinic" | "chat" | "events" | "scheduling";
-
 export interface Project {
   slug: string;
   title: string;
-  subtitle?: string;
-  description: string;
-  /** Measurable outcome or value delivered. */
-  result: string;
+  subtitle: string;
+  /** Large editorial card instead of a compact one. */
+  featured?: boolean;
+  problem: string;
+  role: string;
+  /** The key technical achievement, in one sentence. */
+  achievement: string;
+  /** Measurable, verified outcome. */
+  impact: string;
   categories: ProjectCategory[];
   tech: string[];
   links: ProjectLink[];
-  visual: ProjectVisualKind;
-  /**
-   * Screenshot of the running project. Optional on purpose: the card shows the slot
-   * only when one is declared, so no placeholder or broken frame is ever rendered.
-   */
-  image?: ImageAsset;
-}
-
-export interface CaseStudyResult {
-  kind: "counter" | "before-after";
-  value?: number;
-  suffix?: string;
-  /** Zero-pad the number (e.g. 9 → "09"). */
-  pad?: number;
-  before?: string;
-  after?: string;
-  label: string;
-  detail: string;
-}
-
-export interface WorkflowStep {
-  title: string;
-  caption: string;
-}
-
-/** A step of the scroll-driven AnalyseImpacte workflow story. */
-export interface StoryStep extends WorkflowStep {
-  icon: IconName;
-  /** One or two sentences shown while the step is active. */
-  detail: string;
-}
-
-export interface ArchitectureNode {
-  id: string;
-  icon: IconName;
-  title: string;
-  /** One-line responsibility of the component. */
-  role: string;
-  items: string[];
-  /** Position in the diagram grid (3 columns × 4 rows, 1-based). */
-  col: 1 | 2 | 3;
-  row: 1 | 2 | 3 | 4;
-}
-
-export interface ArchitectureDiagram {
-  nodes: ArchitectureNode[];
-  /** Connected component ids. */
-  links: [string, string][];
-}
-
-export interface CaseStudy {
-  title: string;
-  subtitle: string;
-  context: string[];
-  problem: string;
-  solution: string;
-  results: CaseStudyResult[];
-  workflow: StoryStep[];
-  architecture: ArchitectureDiagram;
-  tech: string[];
-  note: string;
+  /** Id of the architecture diagram that explains this project. */
+  diagram?: string;
 }
 
 export interface SkillItem {
@@ -190,17 +156,8 @@ export interface SkillGroup {
   name: string;
   core: SkillItem[];
   more?: string[];
-  /** Span two columns on large screens. */
-  wide?: boolean;
-  /** Span the full row (md and up). */
-  full?: boolean;
-}
-
-export interface AiUseCase {
-  title: string;
-  context: string;
-  detail: string;
-  stack: string[];
+  /** A note that qualifies the whole group, e.g. practised in university labs. */
+  note?: string;
 }
 
 export interface EducationItem {
@@ -224,13 +181,6 @@ export interface Certification {
 export interface LanguageItem {
   name: string;
   level: string;
-}
-
-export interface PipelineStage {
-  name: string;
-  tool: string;
-  /** Backend and frontend jobs run in parallel within this stage. */
-  parallel?: boolean;
 }
 
 export interface NavItem {
