@@ -200,8 +200,25 @@ export interface AiUseCase {
 
 export interface EducationItem {
   school: string;
+  /** The qualification itself, e.g. "National Engineering Degree (Diplôme National d'Ingénieur)". */
   degree: string;
+  /** What it is in, e.g. "Software Engineering & Information Systems". */
+  field?: string;
   period: string;
+}
+
+export interface Certification {
+  name: string;
+  issuer: string;
+  /** Year obtained, where it is on the certificate. */
+  year?: string;
+  /** Level stated by the issuer, e.g. "Intermediate" for a Google Cloud skill badge. */
+  level?: string;
+}
+
+export interface LanguageItem {
+  name: string;
+  level: string;
 }
 
 export interface PipelineStage {

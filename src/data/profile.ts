@@ -1,4 +1,4 @@
-import type { EducationItem, FocusArea, Profile } from "@/lib/types";
+import type { Certification, EducationItem, FocusArea, LanguageItem, Profile } from "@/lib/types";
 
 export const profile: Profile = {
   name: "Malak Ben Hassine",
@@ -56,12 +56,29 @@ export const focusAreas: FocusArea[] = [
 export const education: EducationItem[] = [
   {
     school: "Tek-Up University",
-    degree: "Software Engineering & Information Systems",
+    degree: "National Engineering Degree (Diplôme National d'Ingénieur)",
+    field: "Software Engineering & Information Systems",
     period: "2023 – 2026",
   },
   {
     school: "ISET Kélibia",
-    degree: "Information Systems Development",
+    degree: "Bachelor's Degree (Licence Fondamentale)",
+    field: "Information Systems Development",
     period: "2020 – 2023",
   },
+];
+
+export const certifications: Certification[] = [
+  { name: "Scrum Fundamentals Certified (SFC)", issuer: "SCRUMstudy", year: "2026" },
+  {
+    name: "Engineer AI Agents with Agent Development Kit (ADK)",
+    issuer: "Google Cloud skill badge",
+    level: "Intermediate",
+  },
+];
+
+export const languages: LanguageItem[] = [
+  { name: "French", level: "Fluent" },
+  { name: "English", level: "Intermediate (B1)" },
+  { name: "Arabic", level: "Native" },
 ];

@@ -11,7 +11,7 @@ export function Contact() {
     <Section
       id="contact"
       title="Get in touch"
-      tint="amber"
+      tint="teal"
       description="Open to full-time software engineering roles in Tunisia and internationally."
     >
       <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">

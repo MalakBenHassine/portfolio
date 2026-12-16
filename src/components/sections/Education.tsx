@@ -17,7 +17,8 @@ export function Education() {
               <span aria-hidden="true" className="size-2.5 shrink-0 translate-y-0.5 rounded-full bg-(--tint)" />
               <div>
                 <h3 className="text-[15px] font-medium">{item.school}</h3>
-                <p className="mt-0.5 text-sm text-muted">{item.degree}</p>
+                <p className="mt-0.5 text-sm text-ink">{item.degree}</p>
+                {item.field ? <p className="mt-0.5 text-sm text-muted">{item.field}</p> : null}
               </div>
             </div>
             <p className="font-mono text-[13px] text-muted">{item.period}</p>
