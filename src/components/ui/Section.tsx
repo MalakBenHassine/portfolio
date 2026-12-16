@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** The six accents. Each section owns one: wash, underline, chips, card shadow. */
-export type Tint = "wine" | "teal" | "clay" | "violet" | "sage" | "amber";
+/** The two brand accents. Each section owns one: wash, underline, chips, card shadow. */
+export type Tint = "primary" | "secondary";
 
 /** Sets the accent a subtree reads through `--tint` (and `--tint-deep`, via `.tinted`). */
 export function tintStyle(tint: Tint): CSSProperties {
@@ -11,17 +11,30 @@ export function tintStyle(tint: Tint): CSSProperties {
 
 interface SectionProps {
   id: string;
+  /** Short label above the title, e.g. "Engineering impact". */
+  eyebrow?: string;
   /** Section title, rendered as the <h2> and used as the accessible name. */
   title: string;
   /** One sentence under the title. */
   description?: string;
+  /** Short verified facts shown beside the title, e.g. "3 internships". */
+  indicators?: string[];
   tint: Tint;
   children: ReactNode;
   className?: string;
 }
 
 /** One layout for every section: a title with its accent underline, a sentence, the content. */
-export function Section({ id, title, description, tint, children, className }: SectionProps) {
+export function Section({
+  id,
+  eyebrow,
+  title,
+  description,
+  indicators,
+  tint,
+  children,
+  className,
+}: SectionProps) {
   const headingId = `${id}-title`;
 
   return (
@@ -32,9 +45,19 @@ export function Section({ id, title, description, tint, children, className }: S
       className={cn("tinted section-wash border-t border-line py-16 sm:py-20", className)}
     >
       <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
-        <h2 id={headingId} data-reveal className="title-underline text-2xl sm:text-3xl">
+        {eyebrow ? (
+          <p
+            data-reveal
+            className="font-mono text-[12px] tracking-[0.18em] text-(--tint-deep) uppercase"
+          >
+            {eyebrow}
+          </p>
+        ) : null}
+
+        <h2 id={headingId} data-reveal className={cn("title-underline text-2xl sm:text-3xl", eyebrow && "mt-3")}>
           {title}
         </h2>
+
         {description ? (
           <p
             data-reveal
@@ -44,6 +67,24 @@ export function Section({ id, title, description, tint, children, className }: S
             {description}
           </p>
         ) : null}
+
+        {indicators?.length ? (
+          <ul
+            data-reveal
+            style={{ "--d": 2 } as CSSProperties}
+            className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2"
+          >
+            {indicators.map((indicator) => (
+              <li
+                key={indicator}
+                className="rounded-full border border-(--tint)/35 bg-(--tint)/10 px-3 py-1 text-[13px] text-(--tint-deep)"
+              >
+                {indicator}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
         <div className="mt-10">{children}</div>
       </div>
     </section>

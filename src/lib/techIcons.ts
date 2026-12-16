@@ -2,9 +2,9 @@ import {
   siAnsible,
   siAngular,
   siApachejmeter,
-  siApachemaven,
   siBootstrap,
   siCelery,
+  siClaude,
   siDjango,
   siDocker,
   siDotnet,
@@ -13,6 +13,7 @@ import {
   siFastapi,
   siGit,
   siGithubactions,
+  siGithubcopilot,
   siGitlab,
   siGrafana,
   siHelm,
@@ -22,6 +23,7 @@ import {
   siJsonwebtokens,
   siKeycloak,
   siKubernetes,
+  siLangchain,
   siLanggraph,
   siLetsencrypt,
   siLinux,
@@ -55,7 +57,6 @@ import {
   siTrivy,
   siTypescript,
   siUbuntu,
-  siVuedotjs,
 } from "simple-icons";
 import type { SimpleIcon } from "simple-icons";
 
@@ -63,7 +64,7 @@ export interface TechIconData {
   /** Symbol id in the page sprite. */
   id: string;
   path: string;
-  /** Brand color, lightened fallback when too dark for the dark theme. */
+  /** Brand colour, darkened to ink when the logo is too light to read on paper. */
   color: string;
 }
 
@@ -85,11 +86,9 @@ const iconsByTech: Record<string, SimpleIcon> = {
   EJS: siEjs,
   "Entity Framework": siDotnet,
   Symfony: siSymfony,
-  Maven: siApachemaven,
   Angular: siAngular,
   React: siReact,
   "Next.js": siNextdotjs,
-  "Vue.js": siVuedotjs,
   "Tailwind CSS": siTailwindcss,
   Bootstrap: siBootstrap,
   Ollama: siOllama,
@@ -109,9 +108,11 @@ const iconsByTech: Record<string, SimpleIcon> = {
   Helm: siHelm,
   Kubernetes: siKubernetes,
   LangGraph: siLanggraph,
+  LangChain: siLangchain,
   OpenTelemetry: siOpentelemetry,
   Jenkins: siJenkins,
   "GitLab CI/CD": siGitlab,
+  "GitLab CI": siGitlab,
   Ansible: siAnsible,
   Nginx: siNginx,
   Linux: siLinux,
@@ -133,9 +134,12 @@ const iconsByTech: Record<string, SimpleIcon> = {
   "OWASP ZAP": siOwasp,
   "Swagger/OpenAPI": siSwagger,
   JWT: siJsonwebtokens,
+  "Claude Code": siClaude,
+  "GitHub Copilot": siGithubcopilot,
 };
 
-const FALLBACK_COLOR = "#a3bcff";
+/** For logos too light to read on paper (a white or near-white mark). */
+const FALLBACK_COLOR = "#29272c";
 
 function relativeLuminance(hex: string): number {
   const channels = [0, 2, 4].map((offset) => {
@@ -148,8 +152,8 @@ function relativeLuminance(hex: string): number {
 export function getTechIcon(tech: string): TechIconData | null {
   const icon = iconsByTech[tech];
   if (!icon) return null;
-  const isReadableOnDark = relativeLuminance(icon.hex) > 0.12;
-  return { id: techIconId(icon.slug), path: icon.path, color: isReadableOnDark ? `#${icon.hex}` : FALLBACK_COLOR };
+  const isReadableOnPaper = relativeLuminance(icon.hex) < 0.7;
+  return { id: techIconId(icon.slug), path: icon.path, color: isReadableOnPaper ? `#${icon.hex}` : FALLBACK_COLOR };
 }
 
 /** Id of a logo's <symbol> in the page sprite. */

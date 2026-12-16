@@ -1,36 +1,38 @@
 @import "tailwindcss";
 
 /* ───────────────────────── Design tokens ─────────────────────────
-   Warm paper, deep ink, and six muted accents taken from the reference
-   portfolio. Each section owns one accent (--tint), which colours its wash,
-   its underline, its chips and the shadow its cards cast on hover.
+   The six colours of the brand: paper, primary, secondary, ink, soft accent,
+   white. Everything else (hairlines, secondary text) is a mix of ink and paper,
+   never a new hue.
 
-   `static`: emit every token, including accents only ever referenced through
+   Each section owns one of the two accents through `--tint`, which colours its
+   wash, its underline, its chips and the shadow its cards cast on hover.
+
+   `static`: emit every token, including the ones only ever referenced through
    inline `var(--color-…)` values, which Tailwind's scanner cannot see. */
 @theme static {
   /* Surfaces */
-  --color-paper: #f5f4f2;
+  --color-paper: #f6f3f0;
   --color-card: #ffffff;
-  --color-line: #e3e0da;
-  --color-line-strong: #cfcbc2;
+  --color-soft: #e9dde0;
 
-  /* Text */
-  --color-ink: #2c2a35;
-  --color-body: #4b4947;
-  --color-muted: #65635a;
+  /* Hairlines: ink thinned into paper */
+  --color-line: #e6e1dc;
+  --color-line-strong: #d4cdc7;
 
-  /* The six accents */
-  --color-wine: #8c4555;
-  --color-teal: #4a90a4;
-  --color-clay: #b58169;
-  --color-violet: #6b5b95;
-  --color-sage: #5b8c7a;
-  --color-amber: #8c6b45;
+  /* Text: ink, and two lighter readings of it */
+  --color-ink: #29272c;
+  --color-body: #4a474e;
+  --color-muted: #6d6873;
+
+  /* The two accents */
+  --color-primary: #873f57;
+  --color-secondary: #c99a8a;
 
   /* Primary accent: buttons, links, focus ring */
-  --color-accent: #8c4555;
-  --color-accent-dark: #70374a;
-  --color-accent-soft: #f3eaec;
+  --color-accent: #873f57;
+  --color-accent-dark: #6d3246;
+  --color-accent-soft: #e9dde0;
 
   --ease-spring: cubic-bezier(0.22, 1.1, 0.36, 1);
 }
@@ -45,7 +47,9 @@
   html {
     color-scheme: light;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 7rem;
+    /* Lets `height: auto` animate, so the experience accordions glide open. */
+    interpolate-size: allow-keywords;
   }
 
   body {
@@ -83,7 +87,7 @@
 @layer components {
   /* A readable, darker shade of the section's accent, for text on paper. */
   .tinted {
-    --tint-deep: color-mix(in srgb, var(--tint, var(--color-accent)) 74%, #1b1a21);
+    --tint-deep: color-mix(in srgb, var(--tint, var(--color-accent)) 78%, #1b1a21);
   }
 
   /* ───────────────── Entrances ─────────────────
@@ -92,18 +96,18 @@
      runs, so without JavaScript nothing is ever hidden. */
   .reveal-ready [data-reveal]:not([data-shown]) {
     opacity: 0;
-    transform: translateY(42px) scale(0.97);
+    transform: translateY(34px);
   }
 
   .reveal-ready [data-reveal="pop"]:not([data-shown]) {
-    transform: translateY(20px) scale(0.86) rotate(-2deg);
+    transform: translateY(18px) scale(0.94);
   }
 
   .reveal-ready [data-reveal] {
     transition:
-      opacity 0.55s ease-out,
-      transform 0.85s var(--ease-spring);
-    transition-delay: calc(var(--d, 0) * 85ms);
+      opacity 0.5s ease-out,
+      transform 0.8s var(--ease-spring);
+    transition-delay: calc(var(--d, 0) * 80ms);
   }
 
   /* Above the fold: the hero plays on load, no scrolling involved. */
@@ -115,58 +119,11 @@
   @keyframes enter-rise {
     from {
       opacity: 0;
-      transform: translateY(34px) scale(0.97);
+      transform: translateY(28px);
     }
     to {
       opacity: 1;
       transform: none;
-    }
-  }
-
-  /* ───────────────── Hero orbit ─────────────────
-     The labels fly in towards the portrait from their own direction, then keep
-     drifting gently: moving pieces that settle around a centre. */
-  .orbit-pill {
-    animation:
-      fly-in 1s var(--ease-spring) both,
-      float 7s ease-in-out infinite;
-    animation-delay: calc(0.45s + var(--d, 0) * 0.14s), calc(1.5s + var(--d, 0) * 0.4s);
-  }
-
-  @keyframes fly-in {
-    from {
-      opacity: 0;
-      transform: translate(var(--fx, 0), var(--fy, -3rem)) scale(0.6) rotate(var(--fr, -8deg));
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-7px);
-    }
-  }
-
-  /* The thin line from a label towards the portrait, drawn once the label lands. */
-  .orbit-link {
-    transform-origin: var(--origin, left) center;
-    animation: draw-x 0.5s ease-out both;
-    animation-delay: calc(1.05s + var(--d, 0) * 0.14s);
-  }
-
-  @keyframes draw-x {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
     }
   }
 
@@ -178,7 +135,7 @@
   @keyframes portrait-in {
     from {
       opacity: 0;
-      transform: scale(0.82);
+      transform: scale(0.86);
     }
     to {
       opacity: 1;
@@ -186,13 +143,13 @@
     }
   }
 
-  /* Soft colour washes drifting behind the hero. */
+  /* One soft wash behind the hero, drifting slowly. */
   .glow {
     position: absolute;
     border-radius: 9999px;
-    filter: blur(70px);
-    opacity: 0.22;
-    animation: drift 16s ease-in-out infinite alternate;
+    filter: blur(80px);
+    opacity: 0.5;
+    animation: drift 18s ease-in-out infinite alternate;
   }
 
   @keyframes drift {
@@ -200,7 +157,7 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
     to {
-      transform: translate3d(1.5rem, -1rem, 0) scale(1.15);
+      transform: translate3d(1.5rem, -1rem, 0) scale(1.12);
     }
   }
 
@@ -236,8 +193,17 @@
   .card:hover,
   .card:focus-within {
     border-color: color-mix(in srgb, var(--tint, var(--color-accent)) 45%, var(--color-line));
-    box-shadow: 0 22px 45px -28px color-mix(in srgb, var(--tint, var(--color-accent)) 75%, transparent);
-    transform: translateY(-6px);
+    box-shadow: 0 22px 45px -30px color-mix(in srgb, var(--tint, var(--color-accent)) 70%, transparent);
+    transform: translateY(-5px);
+  }
+
+  /* The mobile section row scrolls, without a scrollbar across the header. */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 
   .chip {
@@ -286,9 +252,85 @@
   .section-wash {
     background-image: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--tint) 16%, transparent) 0%,
+      color-mix(in srgb, var(--tint) 14%, transparent) 0%,
       transparent 60%
     );
+  }
+
+  /* ───────────────── Diagrams ─────────────────
+     Connectors carry `pathLength="1"`, so one dash spans the whole line and the
+     line draws itself when its diagram scrolls in. Drawn by default: with no
+     JavaScript, `reveal-ready` never lands and nothing is ever undrawn. */
+  .connector {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .reveal-ready [data-reveal] .connector {
+    transition: stroke-dashoffset 0.9s ease-out;
+    transition-delay: 0.25s;
+  }
+
+  .reveal-ready [data-reveal]:not([data-shown]) .connector {
+    stroke-dashoffset: 1;
+  }
+
+  .diagram-node {
+    cursor: pointer;
+    transition: transform 0.25s var(--ease-spring);
+  }
+
+  .diagram-node rect {
+    transition:
+      fill 0.25s ease,
+      stroke 0.25s ease;
+  }
+
+  .diagram-node:hover rect,
+  .diagram-node:focus-visible rect,
+  .diagram-node[data-active="true"] rect {
+    fill: color-mix(in srgb, var(--tint, var(--color-accent)) 12%, #ffffff);
+    stroke: var(--tint, var(--color-accent));
+  }
+
+  .diagram-node:focus-visible {
+    outline: none;
+  }
+
+  .diagram-node:focus-visible rect {
+    stroke-width: 2;
+  }
+
+  /* ───────────────── Accordions ─────────────────
+     `<details>` keeps the keyboard and screen-reader behaviour for free; the
+     height animation needs `interpolate-size`, and simply snaps open without it. */
+  .accordion::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.4s var(--ease-spring),
+      content-visibility 0.4s allow-discrete;
+  }
+
+  .accordion[open]::details-content {
+    block-size: auto;
+  }
+
+  .accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .accordion summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .accordion[open] .accordion-caret {
+    transform: rotate(45deg);
+  }
+
+  .accordion-caret {
+    transition: transform 0.3s var(--ease-spring);
   }
 }
 

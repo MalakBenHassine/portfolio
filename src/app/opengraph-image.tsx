@@ -9,11 +9,11 @@ export const alt = `${profile.name} — ${siteConfig.jobTitle}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PAPER = "#f5f4f2";
-const INK = "#1a1917";
-const MUTED = "#7b766d";
-const ACCENT = "#8c4555";
-const LINE = "#e3e0da";
+const PAPER = "#f6f3f0";
+const INK = "#29272c";
+const MUTED = "#6d6873";
+const ACCENT = "#873f57";
+const LINE = "#e6e1dc";
 
 /** Social preview card (LinkedIn, X, Slack…), rendered at build time. */
 export default function OpengraphImage() {
